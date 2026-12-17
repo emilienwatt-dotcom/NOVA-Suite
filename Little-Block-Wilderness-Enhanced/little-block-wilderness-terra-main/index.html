@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Little Block Wilderness</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="style.css"></head>
+<body><canvas id="game" tabindex="0" aria-label="3D block world"></canvas><div id="crosshair" aria-hidden="true">+</div>
+<div id="top"><strong>Little Block Wilderness</strong><span id="time"></span><span id="biome"></span><span id="stats"></span><span id="target"></span><span id="progress"></span></div>
+<div id="bar"><div id="inventory"></div><div id="message" role="status"></div></div>
+<div id="overlay"><div class="card"><div class="menu-head"><div><p class="menu-kicker">LITTLE BLOCK WILDERNESS</p><h1>Inventory &amp; Crafting</h1></div><span id="station"></span></div>
+<p id="panel-title">Gather, craft, eat and build in a small block world.</p>
+<div class="menu-layout"><section class="menu-panel" aria-labelledby="pack-title"><h2 id="pack-title">Backpack</h2><p class="small">Select one of nine slots to equip it.</p><div id="pack" aria-label="Inventory slots"></div><button id="eat">Eat apple</button></section>
+<section id="craft-panel" class="menu-panel" aria-labelledby="recipes-title"><h2 id="recipes-title">Crafting grid</h2><p id="craft-picked" class="small"></p><div id="craft-grid" aria-label="Crafting grid"></div>
+<p>Output: <strong id="craft-result">No recipe</strong></p><button id="craft-make" disabled>Craft output</button> <button id="craft-clear">Clear grid</button> <button id="craft-toggle-guide">Recipe guide</button>
+<ul id="craft-guide" hidden></ul><p id="craft-status" role="status"></p></section>
+<section id="furnace-panel" class="menu-panel" hidden aria-label="Furnace"><h2>Furnace</h2><p>Fuel: <strong id="fuel-count"></strong></p><button id="furnace-fuel">Add coal</button><p>Input: <strong id="furnace-input"></strong></p><button id="furnace-start">Start smelting</button><p id="furnace-progress" role="status"></p><p>Output: <strong id="furnace-output"></strong></p><button id="furnace-take">Take output</button></section></div>
+<div class="menu-actions"><button id="play">Click to play</button><button id="keyboard-play">Play with arrow keys</button><button id="save">Save world</button></div>
+<p id="control-status" role="status"></p><p id="save-state" class="small" role="status">World progress stays in this browser.</p>
+<details><summary>Controls and survival tips</summary><p><b>WASD</b> move · <b>mouse</b> look · <b>Space</b> jump · <b>Shift</b> sprint<br><b>Hold left click</b> gather · <b>right click</b> place or use table<br><b>1–9</b> choose slot · <b>E</b> inventory</p><p>Dig down to find stone and coal ore. Use a pickaxe to mine it. Cows and pigs drop food; cook it in a coal-fueled furnace. Place a Crafting Table and use it for the 3 × 3 grid.</p></details>
+</div></div>
+<aside id="society-spectator" aria-label="Spectator controls">
+<p class="menu-kicker">NOVA SOCIETY / BLOCK WILDERNESS</p><div class="watch-choices">
+<label>Camera <select id="society-watch-mode"><option value="follow">Follow villager</option><option value="free">Free camera</option></select></label>
+<label>Villager <select id="society-watch-agent"></select></label><button id="society-focus" type="button">Focus camera</button>
+</div><p id="society-watch-empty">Select villagers in NOVA Society to populate this world.</p>
+<p id="society-watch-status" role="status"></p><small>Free camera: WASD · Orbit: ← / → · Zoom: + / −. Assign tasks from NOVA Society.</small>
+</aside>
+<script type="module" src="game.js"></script></body></html>

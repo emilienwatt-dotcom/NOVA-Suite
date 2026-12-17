@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA AI Village</title>
+    <link rel="stylesheet" href="/style.css?v=village-switch1">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="nova-brand-row"><h1>NOVA</h1><details class="nova-app-switch">
+    <summary aria-label="Switch NOVA app" title="Switch NOVA app">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </summary>
+    <div class="nova-app-options">
+        <a href="http://127.0.0.1:5000/">NOVA AI (From Zero)</a>
+        <span aria-current="page">NOVA AI Village</span>
+        <a href="http://127.0.0.1:8765/">NOVA Society</a>
+        <a href="http://127.0.0.1:8796/">NOVA City</a>
+    </div>
+</details></div>
+            <p>AI VILLAGE</p>
+        </div>
+
+        <nav aria-label="Village navigation">
+            <span class="nav-label">VILLAGE</span>
+            <button type="button" data-page="dashboard" aria-current="page" onclick="showPage('dashboard')">Dashboard</button>
+            <button type="button" data-page="agents" onclick="showPage('agents')">My Agents</button>
+            <button type="button" data-page="open-computers" onclick="showPage('open-computers')">Open Computers</button>
+        <button type="button" onclick="location.href='/ubuntu-lab.html'">Ubuntu Desktops</button>
+            <button type="button" data-page="workspace" onclick="showPage('workspace')">Agent Workspace</button>
+            <button type="button" data-page="code-studio" onclick="showPage('code-studio')">Nova Code</button>
+            <button type="button" data-page="models" onclick="showPage('models')">Model Library</button>
+            <button type="button" data-page="create" onclick="showPage('create')">Create Agent</button>
+            <button type="button" data-page="chat" onclick="showPage('chat')">Village Chat</button>
+            <button type="button" data-page="settings" onclick="showPage('settings')">Settings</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            Village System
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- DASHBOARD -->
+         <!-- MODEL LIBRARY -->
+<section id="models" class="page">
+
+    <header>
+        <div>
+            <h2>Model Library</h2>
+            <p>Manage and explore your installed AI models.</p>
+        </div>
+    </header>
+
+    <div class="stats">
+        <div class="card">
+            <h3 id="model-count">0</h3>
+            <p>Installed Models</p>
+        </div>
+        <div class="card">
+            <h3>OLLAMA</h3>
+            <p>Connected Provider</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Installed Models</h2>
+        <div id="model-library-list">
+            <p>Loading models...</p>
+        </div>
+    </div>
+
+</section>
+        <section id="dashboard" class="page active" aria-labelledby="village-title">
+            <header class="village-hero">
+                <div class="village-hero-copy">
+                    <p class="village-eyebrow"><span></span> NOVA VILLAGE</p>
+                    <h2 id="village-title">Village<br><em>control room.</em></h2>
+                    <p>Build your agents, open their computers, and watch what they do in NovaOS.</p>
+                    <div class="village-actions">
+                        <button type="button" class="village-primary" onclick="showPage('open-computers')">View Open Computers <span aria-hidden="true">↗</span></button>
+                        <button type="button" class="village-secondary" onclick="showPage('agents')">My Agents</button>
+                    </div>
+                </div>
+                <svg class="village-orbit" aria-hidden="true" viewBox="0 0 480 390" fill="none">
+                    <defs>
+                        <radialGradient id="orbit-core"><stop stop-color="#baf4ff"/><stop offset=".33" stop-color="#45a8cf" stop-opacity=".55"/><stop offset="1" stop-color="#2d83b6" stop-opacity="0"/></radialGradient>
+                        <linearGradient id="orbit-edge" x1="20" y1="0" x2="420" y2="370" gradientUnits="userSpaceOnUse"><stop stop-color="#b9e9ff" stop-opacity=".14"/><stop offset=".48" stop-color="#a0e5fb" stop-opacity=".68"/><stop offset="1" stop-color="#8a9aff" stop-opacity=".08"/></linearGradient>
+                    </defs>
+                    <g transform="rotate(-24 253 195)" stroke="url(#orbit-edge)">
+                        <ellipse cx="253" cy="195" rx="218" ry="87"/>
+                        <ellipse cx="253" cy="195" rx="183" ry="115"/>
+                        <ellipse cx="253" cy="195" rx="152" ry="145"/>
+                        <circle cx="253" cy="195" r="104" stroke-dasharray="2 7" opacity=".75"/>
+                    </g>
+                    <circle cx="253" cy="195" r="121" fill="url(#orbit-core)"/>
+                    <circle cx="253" cy="195" r="6" fill="#d0f8ff"/>
+                    <circle cx="394" cy="124" r="4.5" fill="#86e1f0"/>
+                    <circle cx="110" cy="240" r="3.5" fill="#aeb8ff"/>
+                    <circle cx="282" cy="60" r="3" fill="#8adcf4"/>
+                    <path d="M253 175v-9m0 49v9m20-29h9m-49 0h-9" stroke="#b4eaf7" opacity=".6"/>
+                </svg>
+            </header>
+            <div class="village-deck" aria-label="Quick access">
+                <article class="card village-panel">
+                    <span class="village-card-index">ROSTER</span>
+                    <h3 id="agent-count">0</h3>
+                    <p>Agents in your village</p>
+                    <button type="button" class="village-text-action" onclick="showPage('agents')">Manage agents <span aria-hidden="true">→</span></button>
+                </article>
+                <article class="card village-panel">
+                    <span class="village-card-index">DESKTOPS</span>
+                    <h3>Agent Workspace</h3>
+                    <p>Watch an agent’s desktop and chat alongside it.</p>
+                    <button type="button" class="village-text-action" onclick="showPage('workspace')">Open workspace <span aria-hidden="true">→</span></button>
+                </article>
+                <article class="card village-panel">
+                    <span class="village-card-index">MODELS</span>
+                    <h3>Model Library</h3>
+                    <p>Browse the models installed in Ollama.</p>
+                    <button type="button" class="village-text-action" onclick="showPage('models')">Explore models <span aria-hidden="true">→</span></button>
+                </article>
+            </div>
+        </section>
+
+        <!-- AGENT LIST -->
+        <section id="agents" class="page">
+
+            <header>
+                <h2>My Agents</h2>
+                <p>Manage your AI characters.</p>
+            </header>
+
+            <div id="agent-list"></div>
+
+        </section>
+
+
+        <!-- CREATE AGENT -->
+        <section id="create" class="page">
+
+            <header>
+                <h2>Create Agent</h2>
+                <p>Build a completely custom AI character.</p>
+            </header>
+
+            <div class="card">
+
+                <form id="agent-form">
+
+                    <label for="name">Agent Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="e.g. Alex"
+                        required
+                    >
+
+                    <label for="provider">AI Provider</label>
+
+                    <select id="provider" required>
+                        <option value="">Choose provider...</option>
+                        <option value="ollama">Ollama — Local</option>
+                        <option value="huggingface">Hugging Face — Online</option>
+                    </select>
+
+                    <label for="model">AI Model</label>
+
+                    <select id="model" required disabled>
+                        <option value="">Choose a provider first...</option>
+                    </select>
+
+                    <label for="personality">Personality</label>
+
+                    <textarea
+                        id="personality"
+                        placeholder="Friendly, curious, intelligent..."
+                        required
+                    ></textarea>
+
+                    <label for="role">Role</label>
+
+                    <input
+                        type="text"
+                        id="role"
+                        placeholder="Scientist, CEO, Student..."
+                        required
+                    >
+
+                    <label for="instructions">Extra Instructions</label>
+
+                    <textarea
+                        id="instructions"
+                        placeholder="Give your agent additional instructions..."
+                    ></textarea>
+
+                    <button type="submit">Create Agent</button>
+
+                    <p id="form-message"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- VILLAGE CHAT -->
+        <section id="chat" class="page">
+
+            <header>
+                <h2>Village Discussion Room</h2>
+                <p>
+                    Give your AI agents a topic and watch them
+                    discuss, debate and exchange ideas.
+                </p>
+            </header>
+
+            <!-- DISCUSSION SETUP -->
+            <div class="card">
+
+                <h2>Start a Discussion</h2>
+
+                <label for="discussion-topic">
+                    What should they discuss?
+                </label>
+
+                <textarea
+                    id="discussion-topic"
+                    rows="4"
+                    placeholder="Example: What will the world look like in 2050?"
+                ></textarea>
+
+                <h3>Choose Your Participants</h3>
+
+                <p>Select at least two AI agents.</p>
+
+                <div id="discussion-agents">
+                    Loading your agents...
+                </div>
+
+                <label for="discussion-rounds">
+                    Discussion Rounds
+                </label>
+
+                <select id="discussion-rounds">
+                    <option value="1">1 Round</option>
+                    <option value="2" selected>2 Rounds</option>
+                    <option value="3">3 Rounds</option>
+                    <option value="5">5 Rounds</option>
+                    <option value="10">10 Rounds</option>
+                </select>
+
+                <button
+                    type="button"
+                    id="start-discussion"
+                >
+                    Start Discussion
+                </button>
+
+                <p id="discussion-status"></p>
+
+            </div>
+
+
+            <!-- CONVERSATION -->
+            <div class="card">
+
+                <h2>Live Conversation</h2>
+
+                <div id="chat-messages">
+                    <p>
+                        Your agents' conversations will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- PREVIOUS DISCUSSIONS -->
+            <div class="card">
+
+                <h2>Previous Discussions</h2>
+
+                <div id="discussion-history">
+                    <p>Your saved discussions will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section id="settings" class="page">
+
+            <header>
+                <h2>Settings</h2>
+                <p>Configure your village.</p>
+            </header>
+
+            <div class="card">
+                <h3>Sidebar</h3>
+                <label class="sidebar-preference" for="show-nova-code">
+                    <span><strong>Show Nova Code in sidebar</strong><small>Hiding it here does not remove it from NovaOS.</small></span>
+                    <input id="show-nova-code" type="checkbox" role="switch" checked>
+                </label>
+            </div>
+
+        </section>
+                <!-- NOVA OS -->
+        <section id="os" class="page">
+
+            <header>
+                <h2>NOVA OS</h2>
+                <p>Your personal desktop environment.</p>
+            </header>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <iframe
+                    src="/os"
+                    style="width: 100%; height: 80vh; border: none;"
+                    title="NOVA Operating System">
+                </iframe>
+            </div>
+
+        </section>
+
+        
+<section id="open-computers" class="page">
+    <header>
+        <h2>Open Computers</h2>
+        <p>See agent computers that are open right now.</p>
+    </header>
+    <p id="open-computers-status" role="status"></p>
+    <div id="open-computers-list"></div>
+</section>
+
+<section id="code-studio" class="page" aria-labelledby="studio-title">
+    <header>
+        <p class="village-eyebrow">DEVELOPER WORKSPACE</p>
+        <h2 id="studio-title">Nova Code</h2>
+        <p>Ask a local Ollama agent for a draft, edit it, and check its syntax. Drafts are never executed.</p>
+    </header>
+    <div class="studio-grid">
+        <div class="card">
+            <h3>Draft with an agent</h3>
+            <label for="studio-agent">Ollama agent</label>
+            <select id="studio-agent"><option value="">Choose an Ollama agent</option></select>
+            <label for="studio-language">Language</label>
+            <select id="studio-language"><option value="python">Python</option><option value="javascript">JavaScript</option></select>
+            <label for="studio-prompt">What should it write?</label>
+            <textarea id="studio-prompt" maxlength="1500" placeholder="Write a Python function that calculates an average."></textarea>
+            <button type="button" id="studio-draft" class="village-primary">Draft code</button>
+        </div>
+        <div class="card">
+            <div class="studio-toolbar">
+                <label for="studio-editor">Code editor</label>
+                <button type="button" id="studio-check" class="village-secondary">Check syntax</button>
+            </div>
+            <textarea id="studio-editor" spellcheck="false" maxlength="30000" placeholder="# Your draft or pasted code goes here"></textarea>
+            <pre id="studio-status" role="status" aria-live="polite">Ready. Syntax checking does not run code.</pre>
+        </div>
+    </div>
+</section>
+
+<!-- AGENT WORKSPACE -->
+<section id="workspace" class="page">
+
+    <header>
+        <h2>Agent Workspace</h2>
+        <p>Choose an AI agent and work with it through a continuous conversation.</p>
+    </header>
+
+    <div class="card">
+        <h3>Select Your Agent</h3>
+
+        <select id="workspace-agent">
+            <option value="">Loading agents...</option>
+        </select>
+
+        <p id="workspace-agent-status">
+            Select an agent to get started.
+        </p>
+    </div>
+
+    <div class="workspace-grid">
+    <div class="card">
+        <div class="workspace-heading">
+            <div><h3>NovaOS Desktop</h3><p>Ollama agents start with their desktop. Chat or stop them any time.</p></div>
+            <div class="workspace-controls">
+                <button type="button" id="workspace-ubuntu" disabled>Switch to Ubuntu</button>
+                <a href="/os" target="_blank" rel="noopener">Open a separate NovaOS tab</a>
+            </div>
+        </div>
+        <div class="workspace-controls">
+            <button type="button" data-workspace-command="computer/start" disabled>Open Browser</button>
+            <button type="button" data-workspace-command="computer/show-desktop" disabled>Back to NovaOS</button>
+            <button type="button" data-workspace-command="runtime/start" disabled>Start Agent</button>
+            <button type="button" data-workspace-command="runtime/stop" disabled>Stop Agent</button>
+        </div>
+        <p id="workspace-platform-notice" role="status"></p>
+        <div class="workspace-activity">
+            <span id="workspace-runtime-state">IDLE</span>
+            <span id="workspace-runtime-status" role="status">Select an agent to begin.</span>
+        </div>
+
+<div id="workspace-environment">
+    <div class="computer-screen">
+        <div class="computer-toolbar">
+            <span>AGENT COMPUTER</span>
+            <span id="computer-live-status">OFFLINE</span>
+        </div>
+
+        <canvas id="computer-live-screen" width="1" height="1"
+            hidden role="img" aria-label="Live preview of the agent’s NovaOS desktop"></canvas>
+        <img id="computer-preview-legacy" hidden alt="NovaOS desktop preview">
+
+        <p id="computer-screen-message">
+            Start an agent to see its computer.
+        </p>
+    </div>
+</div>
+    </div>
+
+    <div class="card">
+        <h3>Conversation</h3>
+        <p>Try “search for Australian native bees” or “use the desktop to minimize Paint”. You can also say “click close Calculator” or “move the cursor to Paint”. For typing, quote the exact text.</p>
+
+        <div id="workspace-chat-messages">
+            <p>Select an agent to start chatting.</p>
+        </div>
+
+        <textarea
+            id="workspace-message"
+            rows="3"
+            placeholder="Message your agent..."
+        ></textarea>
+
+        <button id="workspace-send">
+            Send Message
+        </button>
+
+        <section id="workspace-search-results" hidden aria-label="Web search results">
+            <h3>Web search results</h3>
+            <ul id="workspace-search-list"></ul>
+        </section>
+
+        <p id="workspace-chat-status"></p>
+    </div>
+
+    </div>
+</section>
+
+
+    </main>
+
+</div>
+
+<script src="/app.js?v=village-web-handoff1"></script>
+
+<script src="/dictation.js?v=2" defer></script>
+</body>
+</html>

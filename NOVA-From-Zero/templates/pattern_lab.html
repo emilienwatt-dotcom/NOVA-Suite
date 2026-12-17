@@ -1,0 +1,28 @@
+<section class="pattern-lab" id="pattern-lab" aria-labelledby="pattern-lab-title">
+    <p class="zero-eyebrow">LEARN BY EXAMPLE</p>
+    <h2 id="pattern-lab-title">Pattern Lab</h2>
+    <p class="muted">Teach a small model to spot patterns, then see how it does on examples it never trained on. This lab keeps its own progress and doesn't change NOVA's chat model.</p>
+    <div class="pattern-controls">
+        <label for="pattern-lesson">Pattern lesson</label>
+        <select id="pattern-lesson" disabled></select>
+        <button type="button" id="pattern-learn" class="zero-cta" disabled>Learn patterns</button>
+        <button type="button" id="pattern-test" disabled>Test on new examples</button>
+    </div>
+    <p id="pattern-description" class="muted"></p>
+    <p id="pattern-status" role="status">Loading pattern lessons…</p>
+    <dl id="pattern-scores" hidden></dl>
+    <form id="pattern-try" class="pattern-try">
+        <label for="pattern-input">Try your own sequence</label>
+        <div>
+            <input type="text" id="pattern-input" placeholder="A B A B" maxlength="150" required>
+            <button type="submit" id="pattern-predict" disabled>Predict next item</button>
+        </div>
+        <p id="pattern-prediction" class="muted" role="status"></p>
+    </form>
+    <details id="pattern-examples" hidden>
+        <summary>See what the model predicted</summary>
+        <ul id="pattern-example-list"></ul>
+    </details>
+</section>
+<link rel="stylesheet" href="{{ url_for('static', filename='pattern-lab.css') }}">
+<script defer src="{{ url_for('static', filename='pattern-lab.js') }}"></script>

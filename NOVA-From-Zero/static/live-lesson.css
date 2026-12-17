@@ -1,0 +1,20 @@
+.live-lesson { border-color: #355773; }
+.live-lesson .zero-eyebrow { margin: 0 0 7px; }
+.live-lesson-bar,.live-lesson-message-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.live-lesson label { color: #e4f2ff; font-weight: 650; }
+.live-lesson input,.live-lesson select { min-width:0; min-height:40px; padding: 8px 10px; background: #0c1625; color: #e3edfa; border: 1px solid #3b5773; border-radius:9px; font: inherit; }
+#live-lesson-name { flex: 1 1 160px; }
+#live-lesson-saved { flex: 1 1 210px; max-width: 100%; text-overflow: ellipsis; }
+#live-lesson-message { flex: 1 1 240px; }
+.live-lesson-message-form { margin-bottom: 4px; }
+#live-lesson-status { margin: 12px 0 0; }
+#live-lesson-save-state { font-size: .85rem; margin: 3px 0 8px; overflow-wrap: anywhere; }
+.live-lesson-transcript { background: #0c1625; border: 1px solid #314461; border-radius: 10px; min-height: 80px; max-height: 355px; overflow: auto; padding: 10px 12px; list-style: none; }
+.live-lesson-transcript:empty::before { content: "The conversation will appear here."; display: block; padding: 15px 3px; color: var(--v-muted); }
+.live-lesson-transcript li { margin: 0 0 8px; border-left: 3px solid #7399bc; padding: 7px 10px; background: #13243a; border-radius: 4px 8px 8px 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.live-lesson-transcript li:last-child { margin-bottom: 0; }
+.live-lesson-transcript .live-speaker-nova { border-color: #79ddc7; }
+.live-lesson-transcript .live-speaker-user { border-color: #bca1f3; }
+.live-lesson-transcript strong { display: block; font-size: .78rem; margin-bottom: 3px; color: #bcd4ed; }
+.live-lesson-sr-only { position: absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(max-width:540px) { .live-lesson-bar label { flex: 0 0 100%; } }

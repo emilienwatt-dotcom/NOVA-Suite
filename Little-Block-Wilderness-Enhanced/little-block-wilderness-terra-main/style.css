@@ -1,0 +1,39 @@
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;color:#fff;background:#8dc7ed}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#crosshair{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:32px;text-shadow:0 1px 3px #000;pointer-events:none}#top{position:fixed;top:12px;left:12px;display:grid;gap:5px;text-shadow:1px 2px 3px #000}#top strong{font-size:20px}#bar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(98%,1000px);text-align:center;pointer-events:none}#inventory{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.slot{background:#18232de8;border:2px solid #8399a4;border-radius:5px;padding:6px;min-width:75px;min-height:48px;font-size:13px}.slot.selected{border-color:#ffe680;background:#3e4d3b}button{font:inherit;cursor:pointer;border:1px solid #d1ddd2;border-radius:5px;background:#273d35;color:#fff;padding:7px 10px}button:hover,button:focus-visible{background:#466d52;outline:2px solid #fff}button:disabled{opacity:.45;cursor:not-allowed}#message{min-height:25px;text-shadow:1px 2px 3px #000;margin-top:4px}#overlay{position:fixed;inset:0;background:#10202bbd;display:grid;place-items:center;padding:16px;overflow:auto}#overlay.hidden{display:none}.card{max-width:670px;padding:24px;background:#172c30ed;border:2px solid #d4e2bd;border-radius:12px;line-height:1.5}.card h1{margin-top:0}.recipes{display:flex;flex-wrap:wrap;gap:6px}.small{font-size:13px;color:#d8e8df}#craft-status{min-height:1.5em;color:#ffe7a1}
+
+#pack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:8px}#pack button[aria-pressed=true]{border-color:#ffe680;background:#3e4d3b}.card h2{font-size:1rem;margin:10px 0 5px}#control-status:empty{display:none}
+
+:root{--paper:#eff5e9;--muted:#abbbb2;--panel:#1d3231;--stroke:#405850;--lime:#e3efae}
+#overlay{background:#091617d9}
+.card{width:min(100%,950px);max-width:950px;background:#142625;border:1px solid #60766a;box-shadow:0 24px 80px #0b111db0;color:var(--paper)}
+.card h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.18;margin:0}
+.menu-head,.menu-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.menu-head{justify-content:space-between}
+.menu-kicker{color:var(--lime);font-weight:750;letter-spacing:.13em;font-size:.7rem;margin:.1rem 0 .25rem}
+#station{padding:4px 10px;border:1px solid #65775e;border-radius:5px;color:var(--lime);font-size:.85rem}
+#panel-title{color:var(--muted);margin:10px 0 16px}
+.menu-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(300px,1.55fr);gap:12px}
+.menu-panel{background:var(--panel);border:1px solid var(--stroke);border-radius:8px;padding:12px;min-width:0}
+.menu-panel h2{margin:0;font-size:1.04rem}.menu-panel p.small{margin:3px 0 9px;color:var(--muted)}
+#pack{gap:6px}
+.pack-slot{display:grid;min-height:64px;justify-items:start;align-content:center;line-height:1.2;text-align:left;gap:4px;padding:6px;font-size:.78rem;border-color:#496559}
+.slot-index,.slot-qty{color:var(--muted);font-size:.72rem}
+#recipes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.recipe{display:grid;text-align:left;align-content:start;gap:4px;font-size:.8rem;line-height:1.24;border-color:#496559;padding:8px}
+.recipe-name{font-weight:700;color:#f0f5db}.recipe-cost,.recipe-note{color:#c0d0c7}.recipe-meta{color:var(--lime);font-size:.74rem}.recipe:disabled{opacity:.76;background:#243433}
+#craft-status{margin:6px 0 0}#craft-status:empty{display:none}
+.menu-actions{margin-top:12px}#play{background:#d9eaa7;color:#1c291a;font-weight:750;border-color:#d9eaa7}
+.card details{color:var(--muted)}.card summary{cursor:pointer}
+@media(max-width:690px){.menu-layout{grid-template-columns:1fr}.card{padding:14px}}@media(max-width:370px){#recipes{grid-template-columns:1fr}}
+
+#craft-grid{display:grid;grid-template-columns:repeat(var(--grid,2),minmax(0,1fr));width:min(100%,365px);gap:5px}
+.grid-cell{min-height:48px;padding:4px;font-size:.79rem;overflow-wrap:anywhere}
+#craft-guide{max-height:145px;overflow:auto;font-size:.75rem;padding-left:18px;color:var(--muted)}
+#craft-guide li+li{margin-top:5px}
+
+.item-icon{display:inline-block;vertical-align:middle;flex:none;margin-right:.24em}.grid-cell .item-icon{display:block;margin:0 auto}.pack-slot .item-icon{margin-right:0}
+\n#top{pointer-events:none}\n
+#society-spectator{display:none}
+.society-spectator #society-spectator{display:block;position:fixed;z-index:2;top:12px;left:12px;max-width:min(calc(100% - 24px),650px);background:#122223ee;border:1px solid #50665e;border-radius:8px;padding:10px 13px}
+.society-spectator #overlay,.society-spectator #bar,.society-spectator #top,.society-spectator #crosshair{display:none}
+#society-spectator p:not(.menu-kicker){margin:6px 0}#society-watch-status{overflow-wrap:anywhere}
+#society-spectator small{color:#bdc6bd}.watch-choices{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.watch-choices select{background:#233c39;color:#fbfffa;border:1px solid #6c8a77;padding:6px;border-radius:4px}

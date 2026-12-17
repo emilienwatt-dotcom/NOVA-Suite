@@ -1,0 +1,30 @@
+<section class="panel live-lesson" id="live-lesson" aria-labelledby="live-lesson-title">
+  <p class="zero-eyebrow">TEACHER + STUDENT</p>
+  <h2 id="live-lesson-title">Live Lesson</h2>
+  <p class="muted">Pick a tutor above and name the session. Start to watch the teacher and From Zero take turns, or send either one a message yourself. A live lesson does not train either model.</p>
+  <div class="live-lesson-bar">
+    <label for="live-lesson-name">Session name</label>
+    <input id="live-lesson-name" maxlength="70" placeholder="Friendly greetings">
+    <button id="live-lesson-start" type="button" class="zero-cta" disabled>Start Lesson</button>
+    <button id="live-lesson-stop" type="button" disabled>Stop Lesson</button>
+    <button id="live-lesson-save" type="button" disabled>Save Session</button>
+  </div>
+  <div class="live-lesson-bar live-lesson-picker">
+    <label for="live-lesson-saved">Saved sessions</label>
+    <select id="live-lesson-saved"><option value="">Choose a saved session</option></select>
+    <button id="live-lesson-open" type="button" disabled>Open Session</button>
+    <button id="live-lesson-new" type="button">New Session</button>
+  </div>
+  <p id="live-lesson-status" role="status" class="muted">Name your session and choose a teacher to get started.</p>
+  <p id="live-lesson-save-state" role="status" class="muted"></p>
+  <ol id="live-lesson-transcript" class="live-lesson-transcript" role="log" aria-label="Live lesson transcript" aria-live="polite"></ol>
+  <form id="live-lesson-message-form" class="live-lesson-message-form">
+    <label for="live-lesson-target">Send to</label>
+    <select id="live-lesson-target"><option value="teacher">Teacher</option><option value="nova">NOVA</option></select>
+    <label for="live-lesson-message" class="live-lesson-sr-only">Lesson message</label>
+    <input id="live-lesson-message" placeholder="Try: Practise saying hello." maxlength="500" required>
+    <button id="live-lesson-send" type="submit" disabled>Send Message</button>
+  </form>
+</section>
+<link rel="stylesheet" href="{{ url_for('static', filename='live-lesson.css') }}">
+<script defer src="{{ url_for('static', filename='live-lesson.js') }}"></script>

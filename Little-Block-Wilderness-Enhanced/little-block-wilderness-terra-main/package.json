@@ -1,0 +1,1 @@
+{"name":"little-block-wilderness","private":true,"type":"module","scripts":{"test":"node tests/inventory-test.mjs"}}

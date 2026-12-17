@@ -1,0 +1,41 @@
+<section class="tab-panel" id="tutors">
+  <section class="panel">
+    <h2>Choose a local tutor</h2>
+    <p>Village agent profiles and installed Ollama models can talk here. Chats and drafts do not train NOVA.</p>
+    <label for="tutor-selection">Tutor</label>
+    <select id="tutor-selection" disabled><option value="">Choose a tutor</option></select>
+    <button id="tutor-refresh" type="button">Refresh tutors</button>
+    <p id="tutor-status" role="status"></p>
+  </section>
+  {% include 'live_lesson.html' %}
+  <section class="panel">
+    <h2>Chat with the tutor</h2>
+    <div id="tutor-history" aria-live="polite"></div>
+    <form id="tutor-chat">
+      <label for="tutor-message">Message</label>
+      <textarea id="tutor-message" maxlength="700" rows="2" required></textarea>
+      <button id="tutor-send" type="submit" disabled>Send to tutor</button>
+      <button id="tutor-compare" type="button" disabled>Ask NOVA, then tutor</button>
+      <button id="tutor-read" type="button" disabled>Read last reply aloud</button>
+    </form>
+    <small>Ask NOVA, then tutor uses the first 100 characters. NOVA answers with its own brain first; the tutor reviews that exact answer. Neither is automatically trained.</small>
+  </section>
+  <section class="panel">
+    <h2>Draft and review a lesson</h2>
+    <form id="tutor-draft">
+      <label for="tutor-topic">Lesson topic</label>
+      <input id="tutor-topic" maxlength="250" required placeholder="Short examples of friendly greetings">
+      <button id="tutor-generate" type="submit" disabled>Draft dialogue pairs</button>
+    </form>
+    <form id="tutor-save">
+      <label for="tutor-title">Lesson name</label>
+      <input id="tutor-title" maxlength="70" required value="Tutor lesson">
+      <div id="tutor-pairs"></div>
+      <button id="tutor-add" type="button">Add a pair</button>
+      <label><input id="tutor-reviewed" type="checkbox"> I reviewed these examples.</label>
+      <button id="tutor-save-button" type="submit" disabled>Save to Conversation Library</button>
+    </form>
+    <p>To train it later, open NOVA Academy and choose Learn on the saved conversation. Saving alone changes no model weights.</p>
+    <p id="tutor-lesson-status" role="status"></p>
+  </section>
+</section>

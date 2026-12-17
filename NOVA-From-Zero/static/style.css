@@ -1,0 +1,489 @@
+﻿
+/* =================================
+   NOVA — FUTURISTIC CONTROL CENTRE
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b14;
+    color: #e8edff;
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    background: #0d1220;
+    border-right: 1px solid #202a40;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    z-index: 10;
+}
+
+.sidebar h2 {
+    color: #71aaff;
+    font-size: 28px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 18px #367bff55;
+}
+
+.subtitle {
+    color: #63718f;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    margin-bottom: 45px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+nav a {
+    color: #8795b2;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 9px;
+    transition: 0.2s;
+    border: 1px solid transparent;
+}
+
+nav a:hover,
+nav a.active {
+    background: #18243b;
+    color: #80b6ff;
+    border-color: #294b78;
+    box-shadow: 0 0 15px #367bff18;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: #8492ad;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #39e6a0;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 10px #39e6a0;
+}
+
+/* MAIN CONTENT */
+
+main {
+    margin-left: 240px;
+    padding: 40px;
+    width: calc(100% - 240px);
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+header p,
+.muted {
+    color: #8492ad;
+}
+
+.status {
+    background: #10251f;
+    color: #62eab1;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border: 1px solid #245541;
+}
+
+/* DASHBOARD STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.card,
+.panel {
+    background: #101727;
+    border: 1px solid #202d45;
+    border-radius: 15px;
+    padding: 24px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover,
+.panel:hover {
+    border-color: #36517e;
+    box-shadow: 0 0 20px #367bff0c;
+}
+
+.card p {
+    color: #8190ad;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.card h2 {
+    color: #83b8ff;
+    font-size: 27px;
+    margin: 18px 0 8px;
+}
+
+.card span {
+    color: #71809c;
+    font-size: 12px;
+}
+
+.panel {
+    margin-bottom: 23px;
+}
+
+.panel h2 {
+    margin-bottom: 13px;
+}
+
+.panel > p {
+    margin-bottom: 12px;
+}
+
+/* BRAIN VISUAL */
+
+.brain-visual {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #70aaff;
+    font-size: 75px;
+    text-shadow: 0 0 35px #367bff;
+}
+
+/* CHAT */
+
+.messages {
+    height: 190px;
+    overflow-y: auto;
+    background: #090f1c;
+    border: 1px solid #202d45;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.nova-message {
+    background: #17243a;
+    border-radius: 10px;
+    padding: 13px;
+    max-width: 80%;
+    line-height: 1.5;
+}
+
+#chat-form {
+    display: flex;
+    gap: 10px;
+}
+
+#message-input {
+    flex: 1;
+    background: #090f1c;
+    border: 1px solid #293955;
+    border-radius: 8px;
+    padding: 14px;
+    color: white;
+    outline: none;
+}
+
+#message-input:focus {
+    border-color: #5591ff;
+    box-shadow: 0 0 12px #367bff33;
+}
+
+#chat-form button {
+    background: #367dff;
+    border: none;
+    color: white;
+    padding: 0 22px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#chat-form button:hover {
+    background: #5591ff;
+}
+
+/* =================================
+   NOVA ACADEMY
+================================= */
+
+.academy-upload {
+    background: linear-gradient(145deg, #111d34, #0b1323);
+    border: 1px dashed #5269a5;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    margin: 22px 0 30px;
+    transition: 0.2s;
+}
+
+.academy-upload:hover {
+    border-color: #71aaff;
+    box-shadow: 0 0 22px #367bff18;
+}
+
+.academy-upload h3 {
+    color: #9ebeff;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.academy-upload p {
+    color: #8492ad;
+    margin-top: 8px;
+}
+
+.academy-upload input {
+    display: inline-block;
+    margin: 20px 0;
+    max-width: 100%;
+    color: #c9d6f5;
+}
+
+/* LESSON CARDS */
+
+.lesson-card {
+    background: #111a2b;
+    border: 1px solid #293955;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 13px 0;
+    transition: 0.2s;
+}
+
+.lesson-card:hover {
+    border-color: #527bb9;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #00000030;
+}
+
+.lesson-card h3 {
+    color: #9ebeff;
+    margin-bottom: 8px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.lesson-card p {
+    margin-top: 5px;
+}
+
+.lesson-status {
+    color: #54eac1;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+/* ACADEMY BUTTONS */
+
+.lesson-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.lesson-actions button,
+#upload-lesson {
+    background: #1b3764;
+    border: 1px solid #426fb3;
+    color: #b9d5ff;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.lesson-actions button {
+    flex: 1;
+}
+
+.lesson-actions button:hover,
+#upload-lesson:hover {
+    background: #28549a;
+    color: white;
+    box-shadow: 0 0 15px #367bff35;
+}
+
+.lesson-actions button:disabled,
+#upload-lesson:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#upload-lesson {
+    background: #2456a0;
+    padding: 13px 25px;
+}
+
+#upload-message {
+    margin-top: 14px;
+    color: #54eac1;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* INPUTS AND BUTTONS */
+
+button {
+    font-family: inherit;
+}
+
+input[type="file"] {
+    cursor: pointer;
+}
+
+/* SCROLLBARS */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080b14;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #293955;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #527bb9;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    main {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .sidebar h2 {
+        font-size: 15px;
+        letter-spacing: 1px;
+    }
+
+    .subtitle,
+    nav a,
+    .sidebar-bottom {
+        font-size: 0;
+    }
+
+    nav a {
+        padding: 13px 5px;
+        overflow: hidden;
+    }
+
+    main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+        padding: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-actions {
+        flex-direction: column;
+    }
+
+    .academy-upload {
+        padding: 18px;
+    }
+
+    #chat-form {
+        flex-direction: column;
+    }
+
+    #chat-form button {
+        padding: 13px;
+    }
+}
+
+/* NOVA app switcher */
+.nova-brand-row { display: flex; align-items: center; gap: 8px; }
+.nova-app-switch { position: relative; flex: 0 0 auto; }
+.nova-app-switch summary {
+    display: grid; place-items: center; width: 30px; height: 30px;
+    border: 1px solid #364968; border-radius: 8px; list-style: none;
+    color: #c1e4fc; background: #17263c; cursor: pointer;
+}
+.nova-app-switch summary::-webkit-details-marker { display: none; }
+.nova-app-switch summary svg { width: 14px; height: 14px; }
+.nova-app-switch[open] summary svg { transform: rotate(180deg); }
+.nova-app-switch summary:hover, .nova-app-options a:hover { background: #233a56; }
+.nova-app-switch summary:focus-visible, .nova-app-options a:focus-visible {
+    outline: 2px solid #85d5ff; outline-offset: 2px;
+}
+.nova-app-options {
+    position: absolute; z-index: 30; top: calc(100% + 7px); right: 0;
+    width: 172px; padding: 5px; border: 1px solid #364968; border-radius: 10px;
+    background: #101b2d; box-shadow: 0 10px 25px #0006;
+}
+.nova-app-options a, .nova-app-options span {
+    display: block; padding: 9px 10px; border-radius: 6px;
+    color: #e4efff; font-size: 13px; text-decoration: none; white-space: nowrap;
+}
+.nova-app-options [aria-current] { color: #a6dbff; background: #1b3049; }

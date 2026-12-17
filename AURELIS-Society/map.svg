@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="740" viewBox="0 0 900 740">
+<defs>
+  <pattern id="grass" width="27" height="23" patternUnits="userSpaceOnUse"><path d="M3 3l3 2m10 9 3-1m6 7h2" stroke="#7fa18a" opacity=".30"/></pattern>
+  <pattern id="pave" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h12v12" fill="none" stroke="#a6ada0" stroke-opacity=".23"/></pattern>
+  <linearGradient id="land" x2="0" y2="1"><stop stop-color="#416453"/><stop offset="1" stop-color="#587760"/></linearGradient>
+  <linearGradient id="water" x2="1" y2="1"><stop stop-color="#1b5063"/><stop offset="1" stop-color="#367b82"/></linearGradient>
+  <pattern id="ripples" width="65" height="24" patternUnits="userSpaceOnUse"><path d="M8 10q12-4 26 0m12 10h11" fill="none" stroke="#96d9c9" stroke-opacity=".28"/></pattern>
+  <g id="tree"><ellipse cx="2" cy="8" rx="14" ry="6" fill="#122c25" opacity=".34"/><path d="M-1 5h4v7h-4z" fill="#6d5940"/><circle cy="-2" r="12" fill="#244c3a"/><circle cx="-3" cy="-5" r="9" fill="#487c53"/><circle cx="-5" cy="-8" r="4" fill="#71955c"/></g>
+  <g id="lamp"><path d="M0 8V-5h7" fill="none" stroke="#293a40" stroke-width="2"/><circle cx="7" cy="-5" r="2.5" fill="#ffedb1"/></g>
+  <g id="car"><rect width="34" height="17" rx="5" fill="#102533" opacity=".6" transform="translate(2 3)"/><rect width="34" height="17" rx="5" fill="currentColor"/><rect x="8" y="2" width="14" height="13" rx="3" fill="#34505d"/><path d="M3 4v9m28-8v6" stroke="#ffecb1" stroke-width="2"/></g>
+</defs>
+<rect width="900" height="740" fill="url(#land)"/><rect width="900" height="740" fill="url(#grass)"/>
+<path d="M776-15Q706 50 762 116T778 220Q723 295 770 370T716 540H920V-15Z" fill="#759e88"/>
+<path d="M785-15Q716 47 774 125T789 222Q737 294 783 370T728 540H920V-15Z" fill="url(#water)"/>
+<path d="M785-15Q716 47 774 125T789 222Q737 294 783 370T728 540H920V-15Z" fill="url(#ripples)"/>
+<path d="M757 0Q696 52 745 132T750 251Q705 305 749 378T702 520" fill="none" stroke="#b5b197" stroke-width="8"/>
+<path d="M32 242H737V323H32Z" fill="#9ba39a"/>
+<path d="M32 252H737V314H32Z" fill="#465356"/><path d="M30 283H733" stroke="#e0c78a" stroke-width="2" stroke-dasharray="15 9"/>
+<path d="M52 218H728M53 352H705" stroke="#aabdac" stroke-width="17"/><path d="M52 218H728M53 352H705" stroke="url(#pave)" stroke-width="16"/>
+<path d="M110 218v134m570-134v134M190 181v37m250-38v38m-270 134v36m177-36v34m318-34v36" stroke="#b3b9a7" stroke-width="10"/>
+<path d="M104 255v56m6-56v56m6-56v56m558-56v56m6-56v56m6-56v56" stroke="#d1d8bd" stroke-width="3" stroke-dasharray="5 5"/>
+<rect x="80" y="56" width="235" height="145" rx="13" fill="#648166" stroke="#9eae83" stroke-width="2"/>
+<rect x="347" y="57" width="200" height="144" rx="13" fill="#617c73" stroke="#93a38d" stroke-width="2"/>
+<rect x="576" y="63" width="123" height="133" rx="12" fill="#6d826d" stroke="#9dac8b"/>
+<path d="M591 178v-79h90v79Z" fill="#71986b" stroke="#bfd0a1"/><path d="M592 139h88m-44-40v80" stroke="#a6c58b"/><circle cx="636" cy="139" r="14" fill="none" stroke="#a6c58b"/>
+<g><rect x="122" y="83" width="140" height="93" rx="4" fill="#2d433d" transform="translate(7 8)"/><rect x="122" y="83" width="140" height="93" rx="4" fill="#b06d56"/><path d="M117 100l75-35 75 35-15 55H133Z" fill="#c58363" stroke="#e8ad80" stroke-width="2"/><path d="M117 100l75 20 75-20m-75 20v35" fill="none" stroke="#875343"/><path d="M145 146h26v16h-26zm70 0h25v16h-25z" fill="#ffe0a0"/><rect x="182" y="149" width="17" height="27" rx="2" fill="#533d39"/></g>
+<g><rect x="372" y="80" width="139" height="89" rx="4" fill="#2c494a" transform="translate(6 8)"/><rect x="372" y="80" width="139" height="89" rx="4" fill="#809997"/><path d="M368 88h147V130H368z" fill="#5a8286" stroke="#abd1be" stroke-width="2"/><path d="M373 122h136" stroke="#cde0a7" stroke-width="7" stroke-dasharray="12 4"/><rect x="383" y="139" width="38" height="16" rx="2" fill="#ffeab0"/><rect x="452" y="139" width="43" height="16" rx="2" fill="#ffeab0"/><rect x="432" y="138" width="16" height="31" rx="2" fill="#416568"/></g>
+<rect x="72" y="371" width="207" height="115" rx="11" fill="#638266" stroke="#96a486"/>
+<g><rect x="111" y="397" width="118" height="73" rx="4" fill="#344b46" transform="translate(6 6)"/><path d="M111 407l56-25 62 25v51H111Z" fill="#9a9a71" stroke="#c3ba8c" stroke-width="2"/><path d="M107 407l60-25 67 25-10 27H117Z" fill="#6f8580"/><path d="M128 432h26v15h-26zm53 0h28v15h-28z" fill="#f8dc9f"/></g>
+<rect x="289" y="371" width="217" height="115" rx="16" fill="#617e59" stroke="#9fae79"/>
+<path d="M304 434q82-72 183-12M345 386v89" fill="none" stroke="#b1b69a" stroke-width="10"/><ellipse cx="439" cy="455" rx="37" ry="17" fill="#387781" stroke="#abc9aa" stroke-width="3"/>
+<path d="M425 455h16m-8-5h14m2 12h11" stroke="#7ac4ba"/><path d="M311 462h20m139-65h17" stroke="#d0ae79" stroke-width="5"/>
+<rect x="550" y="369" width="176" height="116" rx="11" fill="#7b8b77" stroke="#b3bba0"/><g><rect x="579" y="394" width="111" height="64" fill="#354e51" transform="translate(5 6)"/><path d="M573 405l61-24 60 24v48H573Z" fill="#89989d" stroke="#cad0bd" stroke-width="2"/><path d="M575 407h117m-109 6v32m11-32v32m80-32v32m11-32v32" stroke="#bfc6b7" stroke-width="4"/><rect x="620" y="414" width="27" height="39" fill="#416066"/></g>
+<g><use href="#tree" x="93" y="75"/><use href="#tree" x="290" y="82"/><use href="#tree" x="289" y="169"/><use href="#tree" x="348" y="69"/><use href="#tree" x="540" y="187"/><use href="#tree" x="720" y="106"/><use href="#tree" x="704" y="196"/><use href="#tree" x="90" y="449"/><use href="#tree" x="257" y="462"/><use href="#tree" x="312" y="395"/><use href="#tree" x="375" y="467"/><use href="#tree" x="479" y="458"/><use href="#tree" x="524" y="411"/><use href="#tree" x="700" y="470"/><use href="#tree" x="736" y="398"/>
+<use href="#lamp" x="79" y="234"/><use href="#lamp" x="216" y="234"/><use href="#lamp" x="467" y="234"/><use href="#lamp" x="639" y="234"/><use href="#lamp" x="261" y="337"/><use href="#lamp" x="513" y="337"/><use href="#car" x="210" y="257" style="color:#e1a872"/><use href="#car" x="499" y="291" style="color:#9cc4ae"/>
+</g>
+<g font-family="Segoe UI,sans-serif" font-weight="700" font-size="12" text-anchor="middle" fill="#f4f4cf" paint-order="stroke" stroke="#253e38" stroke-width="3">
+<text x="192" y="60">CEDAR HOUSE</text><text x="442" y="68">HARDWARE &amp; GOODS</text><text x="633" y="89">THE COURTS</text><text x="167" y="501">WREN HOUSE</text><text x="389" y="501">WILLOW PARK</text><text x="632" y="500">CIVIC HALL</text><text x="835" y="258" transform="rotate(76 835 258)">AURELIS RIVER</text></g>
+<g>
+  <path d="M721 521q53 45 24 93t36 126h119V519Z" fill="url(#water)"/>
+  <path d="M727 520q53 45 24 93t36 126h113V519Z" fill="url(#ripples)"/>
+  <path d="M347 388 q0 74 8 105v83" fill="none" stroke="#b9baa0" stroke-width="12"/>
+  <rect x="81" y="545" width="625" height="54" rx="9" fill="#718174"/>
+  <path d="M85 569H705" stroke="#bcc0a0" stroke-width="13"/>
+  <path d="M170 568v53m108-53v70m197-70v70m162-70v55" stroke="#bac0a5" stroke-width="9"/>
+  <rect x="112" y="604" width="112" height="105" rx="8" fill="#7b8569" stroke="#b5b58c"/>
+  <path d="M121 646h94v35h-94Z" fill="#aa8d6d" stroke="#ddc393" stroke-width="3"/>
+  <path d="M128 691h70m-70 7h70" stroke="#bc9a73" stroke-width="5" stroke-dasharray="16 6"/>
+  <g fill="#667e5c" stroke="#b5c08e" stroke-dasharray="6 4" stroke-width="2"><rect x="234" y="620" width="88" height="83" rx="7"/><rect x="431" y="620" width="88" height="83" rx="7"/></g>
+  <rect x="572" y="603" width="134" height="105" rx="8" fill="#6b8d62" stroke="#9fb087"/>
+  <use href="#tree" x="588" y="640"/><use href="#tree" x="619" y="640"/><use href="#tree" x="650" y="640"/><use href="#tree" x="681" y="640"/>
+  <use href="#tree" x="588" y="679"/><use href="#tree" x="619" y="679"/><use href="#tree" x="650" y="679"/><use href="#tree" x="681" y="679"/>
+  <g font-family="Segoe UI,sans-serif" font-weight="700" font-size="12" text-anchor="middle" fill="#f4f4cf" paint-order="stroke" stroke="#253e38" stroke-width="3">
+    <text x="355" y="535">SOUTH COMMONS GATE</text><text x="170" y="721">LUMBER YARD</text><text x="278" y="721">BIRCH LOT</text><text x="475" y="721">RIVER LOT</text><text x="638" y="721">ORCHARD</text>
+  </g>
+</g>
+</svg>

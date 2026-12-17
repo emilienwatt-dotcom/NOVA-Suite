@@ -1,0 +1,1135 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA Control Centre</title>
+    <link rel="stylesheet" href="/static/style.css?v=nova-switch1">
+
+    <style>
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .sidebar nav a { cursor: pointer; }
+        .sidebar nav a.active { color: #8b9cff; }
+
+        .observatory {
+            background: #0c1020;
+            border: 1px solid #293354;
+            border-radius: 14px;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .network {
+            width: 100%;
+            min-height: 280px;
+            display: block;
+        }
+
+        .network line {
+            stroke: #5269a5;
+            stroke-width: 1.3;
+            opacity: .4;
+        }
+
+        .network circle {
+            fill: #8b9cff;
+            stroke: #c5d0ff;
+            stroke-width: 1.5;
+        }
+
+        .network circle.signal {
+            fill: #54f5d0;
+            filter: drop-shadow(0 0 7px #54f5d0);
+        }
+
+        .network-label {
+            fill: #dce4ff;
+            font-size: 13px;
+            text-anchor: middle;
+        }
+
+        .network-caption {
+            fill: #8795bd;
+            font-size: 10px;
+            text-anchor: middle;
+        }
+
+        .layer-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .layer-card {
+            background: #141b30;
+            border: 1px solid #303d62;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .layer-card h3 {
+            color: #9eb0ff;
+            margin: 0 0 8px;
+            font-size: 14px;
+        }
+
+        .layer-card strong {
+            font-size: 23px;
+        }
+
+        .layer-card p {
+            color: #9aa8c9;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+
+        .roadmap-item {
+            border-left: 2px solid #5369aa;
+            padding: 4px 0 14px 16px;
+            margin: 10px 0;
+        }
+
+        .roadmap-item h3 { margin: 0 0 5px; }
+        .roadmap-item p { margin: 0; }
+
+        .observatory-note {
+            color: #9aa8c9;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: .35; }
+            50% { opacity: 1; }
+        }
+
+        .network circle {
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .network circle:nth-of-type(3n) {
+            animation-delay: .5s;
+        }
+
+        @media(max-width: 650px) {
+            .network { min-height: 200px; }
+        }
+    </style>
+    <link rel="stylesheet" href="/static/village-theme.css?v=zero-report1">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="nova-brand-row"><h2>NOVA</h2><details class="nova-app-switch">
+    <summary aria-label="Switch NOVA app" title="Switch NOVA app">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </summary>
+    <div class="nova-app-options">
+        <span aria-current="page">NOVA AI (From Zero)</span>
+        <a href="http://127.0.0.1:8000/">NOVA AI Village</a>
+        <a href="http://127.0.0.1:8765/">NOVA Society</a>
+        <a href="http://127.0.0.1:8796/">NOVA City</a>
+    </div>
+</details></div>
+    <p class="subtitle">FROM ZERO</p>
+    <nav aria-label="From Zero navigation">
+        <span class="zero-nav-label">FROM ZERO</span>
+        <a class="active" aria-current="page" href="#dashboard" data-tab="dashboard">Dashboard</a>
+        <a href="#chat" data-tab="chat">Neural Chat</a>
+        <a href="#brain" data-tab="brain">Brain Monitor</a>
+        <a href="#observatory" data-tab="observatory">Neural Observatory</a>
+        <a href="#academy" data-tab="academy">NOVA Academy</a>
+        <a href="#tutors" data-tab="tutors">Local Tutors</a>
+        <a href="#memory" data-tab="memory">Memory</a>
+    </nav>
+    <div class="sidebar-bottom">
+        <span class="online-dot"></span> NOVA SYSTEM
+    </div>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1 id="page-title" tabindex="-1">Dashboard</h1>
+            <p id="page-description">Monitor NOVA's development and activity.</p>
+        </div>
+        <div class="status"><span class="online-dot"></span> SYSTEM ONLINE</div>
+    </header>
+
+
+<section class="tab-panel active" id="dashboard">
+    <section class="zero-hero" aria-labelledby="zero-hero-title">
+        <div class="zero-hero-copy">
+            <p class="zero-eyebrow">NOVA FROM ZERO</p>
+            <h2 id="zero-hero-title">Neural<br><em>control room.</em></h2>
+            <p class="zero-summary">Teach your local neural network, explore its architecture, and see what it has learned.</p>
+            <div class="zero-actions">
+                <button type="button" class="zero-cta" data-zero-jump="academy">Open Academy</button>
+                <button type="button" data-zero-jump="observatory">Neural Observatory</button>
+            </div>
+        </div>
+        <svg class="zero-orbit" aria-hidden="true" viewBox="0 0 480 390" fill="none">
+                    <defs>
+                        <radialGradient id="orbit-core"><stop stop-color="#baf4ff"/><stop offset=".33" stop-color="#45a8cf" stop-opacity=".55"/><stop offset="1" stop-color="#2d83b6" stop-opacity="0"/></radialGradient>
+                        <linearGradient id="orbit-edge" x1="20" y1="0" x2="420" y2="370" gradientUnits="userSpaceOnUse"><stop stop-color="#b9e9ff" stop-opacity=".14"/><stop offset=".48" stop-color="#a0e5fb" stop-opacity=".68"/><stop offset="1" stop-color="#8a9aff" stop-opacity=".08"/></linearGradient>
+                    </defs>
+                    <g transform="rotate(-24 253 195)" stroke="url(#orbit-edge)">
+                        <ellipse cx="253" cy="195" rx="218" ry="87"/>
+                        <ellipse cx="253" cy="195" rx="183" ry="115"/>
+                        <ellipse cx="253" cy="195" rx="152" ry="145"/>
+                        <circle cx="253" cy="195" r="104" stroke-dasharray="2 7" opacity=".75"/>
+                    </g>
+                    <circle cx="253" cy="195" r="121" fill="url(#orbit-core)"/>
+                    <circle cx="253" cy="195" r="6" fill="#d0f8ff"/>
+                    <circle cx="394" cy="124" r="4.5" fill="#86e1f0"/>
+                    <circle cx="110" cy="240" r="3.5" fill="#aeb8ff"/>
+                    <circle cx="282" cy="60" r="3" fill="#8adcf4"/>
+                    <path d="M253 175v-9m0 49v9m20-29h9m-49 0h-9" stroke="#b4eaf7" opacity=".6"/>
+                </svg>
+    </section>
+    <section class="stats">
+        <div class="card">
+            <p>NEURAL PARAMETERS</p>
+            <h2 id="parameters">Loading...</h2>
+            <span>Learnable weights</span>
+        </div>
+        <div class="card">
+            <p>RAM USAGE</p>
+            <h2 id="ram">Loading...</h2>
+            <span>NOVA process memory</span>
+        </div>
+        <div class="card">
+            <p>MEMORIES</p>
+            <h2 id="memories">0</h2>
+            <span>Stored experiences</span>
+        </div>
+        <div class="card">
+            <p>TRAINING STEPS</p>
+            <h2 id="steps">0</h2>
+            <span>Recorded training steps</span>
+        </div>
+    </section>
+
+
+    <section class="panel" id="learning-monitor">
+        <h2>NOVA LEARNING MONITOR</h2>
+        <p class="muted">Track NOVA's conversation training progress.</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="history-total">0</h3>
+                <p>Training Sessions</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="history-files">0</h3>
+                <p>Files Learned</p>
+            </div>
+        </div>
+
+        <h3>LEARNED FILES</h3>
+        <div id="history-file-list">Loading learning history...</div>
+
+        <h3>RECENT TRAINING ACTIVITY</h3>
+        <div id="history-session-list">No training sessions recorded yet.</div>
+    </section>
+</section>
+
+    <section class="tab-panel" id="brain">
+        <section class="panel">
+            <h2>Brain Monitor</h2>
+            <p>NOVA's current neural network architecture.</p>
+            <div class="brain-visual">✦</div>
+            <p class="muted">GRU architecture · Random initialisation · Locally trained weights</p>
+        </section>
+    </section>
+
+    <section class="tab-panel" id="chat">
+        <section class="panel">
+            <h2>Neural Chat</h2>
+            <div id="messages" class="messages">
+                <div class="nova-message">
+                    NOVA: Hello! I'm a newly initialised neural network.
+                    I haven't learned language yet.
+                </div>
+            </div>
+
+            <form id="chat-form">
+                <input id="message-input" placeholder="Message NOVA..." autocomplete="off">
+                <button id="send-button" type="submit">SEND</button>
+            </form>
+
+            <p class="muted">Experimental neural output.</p>
+        </section>
+    </section>
+
+    <section class="tab-panel" id="observatory">
+        <section class="panel">
+            <h2>✦ Neural Observatory</h2>
+            <p>Explore the pathways and layers inside NOVA's neural network.</p>
+
+            <div class="observatory">
+                <h3>NEURAL PATHWAY</h3>
+                <p class="observatory-note">Simplified illustration of the actual architecture, not every individual neuron.</p>
+
+                <svg class="network" viewBox="0 0 700 300" role="img" aria-label="NOVA neural network showing input, embedding, GRU and output layers">
+                    <g>
+                        <line x1="75" y1="140" x2="230" y2="65"/>
+                        <line x1="75" y1="140" x2="230" y2="140"/>
+                        <line x1="75" y1="140" x2="230" y2="215"/>
+
+                        <line x1="230" y1="65" x2="400" y2="65"/>
+                        <line x1="230" y1="65" x2="400" y2="140"/>
+                        <line x1="230" y1="140" x2="400" y2="65"/>
+                        <line x1="230" y1="140" x2="400" y2="140"/>
+                        <line x1="230" y1="140" x2="400" y2="215"/>
+                        <line x1="230" y1="215" x2="400" y2="140"/>
+                        <line x1="230" y1="215" x2="400" y2="215"/>
+
+                        <line x1="400" y1="65" x2="570" y2="65"/>
+                        <line x1="400" y1="65" x2="570" y2="140"/>
+                        <line x1="400" y1="140" x2="570" y2="65"/>
+                        <line x1="400" y1="140" x2="570" y2="140"/>
+                        <line x1="400" y1="140" x2="570" y2="215"/>
+                        <line x1="400" y1="215" x2="570" y2="140"/>
+                        <line x1="400" y1="215" x2="570" y2="215"/>
+                    </g>
+
+                    <g>
+                        <circle cx="75" cy="140" r="15" class="signal"/>
+                        <circle cx="230" cy="65" r="12"/>
+                        <circle cx="230" cy="140" r="12"/>
+                        <circle cx="230" cy="215" r="12"/>
+                        <circle cx="400" cy="65" r="12"/>
+                        <circle cx="400" cy="140" r="12"/>
+                        <circle cx="400" cy="215" r="12"/>
+                        <circle cx="570" cy="65" r="12"/>
+                        <circle cx="570" cy="140" r="12"/>
+                        <circle cx="570" cy="215" r="12"/>
+                    </g>
+
+                    <g class="network-label">
+                        <text x="75" y="185">INPUT</text>
+                        <text x="230" y="265">EMBEDDING</text>
+                        <text x="400" y="265">GRU</text>
+                        <text x="570" y="265">OUTPUT</text>
+                    </g>
+                    <g class="network-caption">
+                        <text x="75" y="205">Character IDs</text>
+                        <text x="230" y="285">32 dimensions</text>
+                        <text x="400" y="285">64 hidden units</text>
+                        <text x="570" y="285">128 scores</text>
+                    </g>
+                </svg>
+
+                <div class="layer-cards">
+                    <div class="layer-card">
+                        <h3>01 · EMBEDDING</h3>
+                        <strong>32</strong>
+                        <p>Dimensions per character representation.</p>
+                    </div>
+                    <div class="layer-card">
+                        <h3>02 · GRU</h3>
+                        <strong>64</strong>
+                        <p>Hidden units that process sequence context.</p>
+                    </div>
+                    <div class="layer-card">
+                        <h3>03 · OUTPUT</h3>
+                        <strong>128</strong>
+                        <p>Scores for possible next characters.</p>
+                    </div>
+                    <div class="layer-card">
+                        <h3>04 · PARAMETERS</h3>
+                        <strong>31,232</strong>
+                        <p>Trainable neural network parameters.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>How NOVA processes language</h2>
+            <div class="roadmap-item">
+                <h3>1. Character encoding</h3>
+                <p class="muted">Input text becomes numerical character IDs.</p>
+            </div>
+            <div class="roadmap-item">
+                <h3>2. Embedding</h3>
+                <p class="muted">Each character ID is converted into a 32-number vector.</p>
+            </div>
+            <div class="roadmap-item">
+                <h3>3. GRU processing</h3>
+                <p class="muted">The recurrent network processes the sequence and maintains hidden context.</p>
+            </div>
+            <div class="roadmap-item">
+                <h3>4. Output prediction</h3>
+                <p class="muted">The output layer scores the possible next characters. NOVA selects one and repeats.</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>How NOVA can expand</h2>
+            <div class="roadmap-item">
+                <h3>NOW · Small GRU</h3>
+                <p class="muted">31,232 parameters. Character-level learning.</p>
+            </div>
+            <div class="roadmap-item">
+                <h3>NEXT · Raw-text training</h3>
+                <p class="muted">Learn next-character patterns from larger text collections.</p>
+            </div>
+            <div class="roadmap-item">
+                <h3>FUTURE · Better language representation</h3>
+                <p class="muted">Explore larger vocabularies, more layers and larger datasets.</p>
+            </div>
+            <div class="roadmap-item">
+                <h3>LONG TERM · More capable brain</h3>
+                <p class="muted">Evaluate generalisation and build more advanced language capabilities.</p>
+            </div>
+            <p class="observatory-note">Future stages are plans, not capabilities NOVA already has.</p>
+        </section>
+    </section>
+
+
+
+<section class="tab-panel" id="academy">
+    <section class="panel">
+
+        <h2>NOVA Academy</h2>
+        <p>Upload teaching material to NOVA's learning library.</p>
+
+        {% include 'pattern_lab.html' %}
+
+        <div class="academy-upload">
+            <h3>UPLOAD TEACHING MATERIAL</h3>
+            <p class="muted">Choose a TXT document to teach NOVA.</p>
+
+            <input type="file" id="lesson-file" accept=".txt">
+            <br>
+            <button id="upload-lesson">UPLOAD LESSON</button>
+
+            <p id="upload-message"></p>
+        </div>
+
+        <hr>
+
+        <h2>MY TEACHING MATERIAL</h2>
+        <p class="muted">Your language lessons and learning documents.</p>
+
+        <div id="lesson-list">Loading lessons...</div>
+
+        <hr>
+
+        <h2>UPLOAD CONVERSATION LESSONS</h2>
+        <p class="muted">
+            Upload TXT files containing conversations between users and NOVA.
+        </p>
+
+        <input type="file" id="conversation-file" accept=".txt">
+        <br>
+        <button id="upload-conversation">UPLOAD CONVERSATION</button>
+
+        <p id="conversation-upload-message" class="muted"></p>
+
+        <hr>
+
+        <h2>MY CONVERSATION LIBRARY</h2>
+        <p class="muted">
+            Each conversation has its own LEARN button.
+        </p>
+
+        <div id="conversation-list">
+            Loading conversations...
+        </div>
+
+        <p id="conversation-count" class="muted">
+            Loading file count...
+        </p>
+
+        <hr>
+
+        <h2>TRAIN ALL CONVERSATIONS</h2>
+        <p class="muted">
+            Train NOVA using all available conversation files together.
+        </p>
+
+        <button id="train-conversations">TRAIN ALL CONVERSATIONS</button>
+
+        <p id="conversation-status" class="muted">Ready to train.</p>
+
+        <section class="training-report" aria-labelledby="training-report-title">
+            <h2 id="training-report-title">Before &amp; after training</h2>
+            <p class="muted">Next-character accuracy on the same benchmark, which NOVA does not train on directly.</p>
+            <div id="training-report-summary" role="status">Loading the latest report...</div>
+            <dl id="training-report-scores" hidden>
+                <div><dt>Before</dt><dd id="training-before"></dd></div>
+                <div><dt>After</dt><dd id="training-after"></dd></div>
+                <div><dt>Change</dt><dd id="training-change"></dd></div>
+            </dl>
+            <details id="training-report-samples" hidden>
+                <summary>See prediction examples</summary>
+                <ul id="training-report-example-list"></ul>
+            </details>
+        </section>
+
+    </section>
+</section>
+
+    {% include 'tutors.html' %}
+
+    <section class="tab-panel" id="memory">
+        <section class="panel">
+            <h2>Memory System</h2>
+            <p>Stored memories: <strong id="memory-count">0</strong></p>
+            <p class="muted">NOVA's database is stored locally on your PC.</p>
+        </section>
+    </section>
+</main>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // TAB NAVIGATION
+    const links = document.querySelectorAll("[data-tab]");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    const pageInfo = {
+        dashboard: ["Dashboard", "Monitor NOVA's development and activity."],
+        chat: ["Neural Chat", "Communicate with NOVA's trained neural network."],
+        brain: ["Brain Monitor", "Monitor NOVA's neural architecture."],
+        observatory: ["Neural Observatory", "Explore the structure and pathways of NOVA's brain."],
+        academy: ["NOVA Academy", "Manage teaching material and train NOVA."],
+        tutors: ["Local Tutors", "Talk to Village agents or Ollama models, and prepare lessons for From Zero."],
+        memory: ["Memory", "Explore NOVA's stored experiences."]
+    };
+
+    function openTab(tabName) {
+        if (!Object.hasOwn(pageInfo, tabName)) {
+            console.error("Unknown NOVA tab:", tabName);
+            return;
+        }
+
+        panels.forEach(panel => {
+            panel.classList.toggle("active", panel.id === tabName);
+        });
+
+        links.forEach(link => {
+            const active = link.dataset.tab === tabName;
+            link.classList.toggle("active", active);
+            if (active) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+        });
+
+        document.getElementById("page-title").textContent = pageInfo[tabName][0];
+        document.getElementById("page-description").textContent = pageInfo[tabName][1];
+    }
+
+    links.forEach(link => {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            const tabName = this.dataset.tab;
+            openTab(tabName);
+            history.replaceState(null, "", "#" + tabName);
+            window.scrollTo(0, 0);
+        });
+    });
+
+    document.querySelectorAll("[data-zero-jump]").forEach(button => {
+        button.addEventListener("click", () => {
+            const link = Array.from(links).find(item => item.dataset.tab === button.dataset.zeroJump);
+            if (!link) return;
+            link.click();
+            document.getElementById("page-title").focus({preventScroll: true});
+        });
+    });
+
+    const startingTab = location.hash.substring(1);
+
+
+if (Object.hasOwn(pageInfo, startingTab)) {
+    openTab(startingTab);
+}
+
+// LOAD NOVA LEARNING HISTORY
+async function loadLearningHistory() {
+    try {
+        const response = await fetch("/api/learning-history");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error("Could not load learning history.");
+        }
+
+        document.getElementById("history-total").textContent = data.total_sessions;
+        document.getElementById("history-files").textContent = data.files.length;
+
+        const fileList = document.getElementById("history-file-list");
+        fileList.replaceChildren();
+
+        if (data.files.length === 0) {
+            fileList.textContent = "NOVA hasn't recorded any training yet.";
+        } else {
+            data.files.forEach(file => {
+                const item = document.createElement("div");
+                item.className = "lesson-card";
+
+                const title = document.createElement("h3");
+                title.textContent = file.filename;
+
+                const details = document.createElement("p");
+                details.textContent = "Trained " + file.training_count +
+                    " times · Best loss: " + Number(file.best_loss).toFixed(4);
+
+                item.append(title, details);
+                fileList.appendChild(item);
+            });
+        }
+
+        const sessionList = document.getElementById("history-session-list");
+        sessionList.replaceChildren();
+
+        if (data.sessions.length === 0) {
+            sessionList.textContent = "No training sessions recorded yet.";
+        } else {
+            data.sessions.forEach(session => {
+                const item = document.createElement("div");
+                item.className = "lesson-card";
+
+                const title = document.createElement("h3");
+                title.textContent = session.filename;
+
+                const details = document.createElement("p");
+                details.textContent = "Loss: " + Number(session.loss).toFixed(4) +
+                    " · Characters: " + session.characters +
+                    " · " + session.trained_at;
+
+                item.append(title, details);
+                sessionList.appendChild(item);
+            });
+        }
+    } catch (error) {
+        console.error("Learning history error:", error);
+    }
+}
+
+loadLearningHistory();
+
+const lessonList = document.getElementById("lesson-list");
+const lessonFile = document.getElementById("lesson-file");
+const uploadButton = document.getElementById("upload-lesson");
+const uploadMessage = document.getElementById("upload-message");
+
+let trainingInProgress = false;
+let receivedTrainingReport = false;
+
+function showTrainingReport(report) {
+    const summary = document.getElementById("training-report-summary");
+    const scores = document.getElementById("training-report-scores");
+    const samples = document.getElementById("training-report-samples");
+    scores.hidden = !report?.available;
+    samples.hidden = true;
+
+    if (!report) {
+        summary.textContent = "Run a training session to see your first comparison.";
+        return;
+    }
+    if (!report.available) {
+        summary.textContent = "Training finished, but the benchmark comparison was unavailable.";
+        return;
+    }
+
+    const { before, after, delta_points: delta } = report;
+    const percent = score => score.accuracy.toFixed(2) + "%";
+    summary.textContent = report.training + " | " + after.document + " | " +
+        after.total + " character predictions per test" +
+        (report.saved === false ? " | This report could not be saved." : "");
+    document.getElementById("training-before").textContent = percent(before);
+    document.getElementById("training-after").textContent = percent(after);
+    const change = document.getElementById("training-change");
+    change.textContent = delta === 0 ? "No change" : (delta > 0 ? "+" : "") + delta.toFixed(2) + " pp";
+    change.title = "Percentage points";
+    change.dataset.direction = delta > 0 ? "gain" : delta < 0 ? "loss" : "flat";
+
+    const list = document.getElementById("training-report-example-list");
+    list.replaceChildren();
+    (after.samples || []).forEach((sample, index) => {
+        const previous = before.samples?.[index];
+        if (!previous) return;
+        const item = document.createElement("li");
+        item.textContent = "After " + JSON.stringify(sample.context) +
+            ": expected " + JSON.stringify(sample.expected) +
+            " | before " + JSON.stringify(previous.prediction) +
+            " | after " + JSON.stringify(sample.prediction);
+        list.append(item);
+    });
+    samples.hidden = !list.children.length;
+}
+
+async function loadTrainingReport() {
+    try {
+        const response = await fetch("/api/training-report", {cache: "no-store"});
+        if (!response.ok) throw new Error("Report unavailable");
+        const data = await response.json();
+        if (!trainingInProgress && !receivedTrainingReport) showTrainingReport(data.report);
+    } catch {
+        if (!trainingInProgress && !receivedTrainingReport) {
+            document.getElementById("training-report-summary").textContent =
+                "Could not load the latest training report.";
+        }
+    }
+}
+
+function receiveTrainingReport(report) {
+    if (!report) return;
+    receivedTrainingReport = true;
+    showTrainingReport(report);
+    document.getElementById("training-report-title").scrollIntoView({block: "nearest"});
+}
+
+
+loadTrainingReport();
+
+// LOAD TEACHING LESSONS
+async function loadLessons() {
+    try {
+        const response = await fetch("/api/lessons");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not load lessons.");
+        }
+
+        lessonList.replaceChildren();
+
+        if (!data.lessons || data.lessons.length === 0) {
+            lessonList.textContent = "No lessons uploaded yet.";
+            return;
+        }
+
+        data.lessons.forEach(lesson => {
+            const card = document.createElement("div");
+            card.className = "lesson-card";
+
+            const title = document.createElement("h3");
+            title.textContent = lesson.name;
+
+            const size = document.createElement("p");
+            size.textContent = (lesson.size / 1024).toFixed(2) + " KB";
+
+            const status = document.createElement("p");
+            status.className = "lesson-status";
+            status.textContent = "UPLOADED · READY TO LEARN";
+
+            const actions = document.createElement("div");
+            actions.className = "lesson-actions";
+
+            const learn = document.createElement("button");
+            learn.textContent = "LEARN";
+
+            learn.addEventListener("click", async function () {
+                if (trainingInProgress) return;
+
+                trainingInProgress = true;
+                learn.disabled = true;
+                learn.textContent = "TRAINING...";
+                status.textContent = "NOVA IS LEARNING...";
+
+                try {
+                    const response = await fetch("/api/lessons/learn", {
+                        method: "POST"
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(result.error || "Training failed.");
+                    }
+
+                    status.textContent = "INCLUDED IN TRAINING ✓";
+                    learn.textContent = "TRAIN AGAIN";
+                    receiveTrainingReport(result.training_report);
+
+                    alert(
+                        "NOVA FINISHED TRAINING!\n\n" +
+                        "Documents: " + result.results.lessons.length +
+                        "\nCharacters: " + result.results.characters +
+                        "\nEpochs: " + result.results.epochs +
+                        "\nFinal loss: " + result.results.loss
+                    );
+
+                } catch (error) {
+                    status.textContent = "TRAINING FAILED";
+                    learn.textContent = "LEARN";
+                    alert("NOVA training error: " + error.message);
+
+                } finally {
+                    trainingInProgress = false;
+                    learn.disabled = false;
+                }
+            });
+
+            const test = document.createElement("button");
+            test.textContent = "TEST";
+
+            test.addEventListener("click", async function () {
+                if (trainingInProgress) return;
+
+                trainingInProgress = true;
+                test.disabled = true;
+                test.textContent = "TESTING...";
+
+                try {
+                    const response = await fetch("/api/lessons/test", {
+                        method: "POST"
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.error || "Testing failed.");
+                    }
+
+                    const result = data.results;
+
+                    alert(
+                        "NOVA TEST COMPLETE!\n\n" +
+                        "Test document: " + result.document +
+                        "\nCorrect predictions: " + result.correct +
+                        "\nIncorrect predictions: " + result.incorrect +
+                        "\nTotal predictions: " + result.total +
+                        "\nAccuracy: " + result.accuracy + "%"
+                    );
+
+                    test.textContent = "TEST AGAIN";
+
+                } catch (error) {
+                    alert("NOVA testing error: " + error.message);
+                    test.textContent = "TEST";
+
+                } finally {
+                    trainingInProgress = false;
+                    test.disabled = false;
+                }
+            });
+
+            actions.append(learn, test);
+            card.append(title, size, status, actions);
+            lessonList.appendChild(card);
+        });
+
+    } catch (error) {
+        lessonList.textContent = "Could not load lessons: " + error.message;
+    }
+}
+
+
+document.addEventListener("nova-conversation-saved", () => { void loadConversations(); });
+
+async function loadConversations() {
+    const conversationList = document.getElementById("conversation-list");
+    const conversationCount = document.getElementById("conversation-count");
+
+    try {
+        const response = await fetch("/api/conversations");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Could not load conversations.");
+        }
+
+        conversationList.replaceChildren();
+
+        if (!data.conversations || data.conversations.length === 0) {
+            conversationList.textContent = "No conversation files uploaded yet.";
+            conversationCount.textContent = "0 conversation files";
+            return;
+        }
+
+        data.conversations.forEach(file => {
+            const card = document.createElement("div");
+            card.className = "lesson-card";
+
+            const title = document.createElement("h3");
+            title.textContent = "💬 " + file.name;
+
+            const size = document.createElement("p");
+            size.className = "muted";
+            size.textContent = (file.size / 1024).toFixed(2) + " KB";
+
+            const status = document.createElement("p");
+            status.className = "lesson-status";
+            status.textContent = "UPLOADED · READY TO LEARN";
+
+            const actions = document.createElement("div");
+            actions.className = "lesson-actions";
+
+            const learn = document.createElement("button");
+            learn.textContent = "LEARN";
+
+            learn.addEventListener("click", async function () {
+                if (trainingInProgress) return;
+
+                trainingInProgress = true;
+                learn.disabled = true;
+                learn.textContent = "TRAINING...";
+                status.textContent = "NOVA IS LEARNING...";
+
+                try {
+                    const response = await fetch("/api/conversations/train-one", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            filename: file.name
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(result.error || "Training failed.");
+                    }
+
+                    status.textContent = "TRAINING COMPLETE ✓";
+                    learn.textContent = "LEARN AGAIN";
+                    receiveTrainingReport(result.training_report);
+
+                    alert(
+                        "NOVA FINISHED LEARNING!\n\n" +
+                        "File: " + file.name +
+                        "\nCharacters: " + result.results.characters +
+                        "\nEpochs: " + result.results.epochs +
+                        "\nFinal loss: " + result.results.loss
+                    );
+
+                } catch (error) {
+                    status.textContent = "TRAINING FAILED";
+                    learn.textContent = "LEARN";
+                    alert("NOVA training error: " + error.message);
+
+                } finally {
+                    trainingInProgress = false;
+                    learn.disabled = false;
+                }
+            });
+
+            actions.appendChild(learn);
+            card.append(title, size, status, actions);
+            conversationList.appendChild(card);
+        });
+
+        conversationCount.textContent =
+            data.count + " conversation file(s) available";
+
+    } catch (error) {
+        conversationList.textContent =
+            "Could not load conversations: " + error.message;
+        conversationCount.textContent = "";
+    }
+}
+
+
+
+    // UPLOAD TEACHING MATERIAL
+    uploadButton.addEventListener("click", async function () {
+        const file = lessonFile.files[0];
+
+        if (!file) {
+            uploadMessage.textContent = "Please choose a TXT file.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        uploadButton.disabled = true;
+        uploadButton.textContent = "UPLOADING...";
+
+        try {
+            const response = await fetch("/api/lessons/upload", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Upload failed.");
+            }
+
+            uploadMessage.textContent = "Lesson uploaded successfully!";
+            lessonFile.value = "";
+
+            await loadLessons();
+
+        } catch (error) {
+            uploadMessage.textContent = error.message;
+        }
+
+        uploadButton.disabled = false;
+        uploadButton.textContent = "UPLOAD LESSON";
+    });
+
+    loadLessons();
+    loadConversations();
+
+
+    // NOVA CONVERSATION TRAINING
+    const conversationButton = document.getElementById("train-conversations");
+    const conversationStatus = document.getElementById("conversation-status");
+
+    conversationButton.addEventListener("click", async function () {
+        if (trainingInProgress) return;
+
+        trainingInProgress = true;
+        conversationButton.disabled = true;
+        conversationButton.textContent = "TRAINING...";
+        conversationStatus.textContent = "NOVA is learning conversation patterns...";
+
+        try {
+            const response = await fetch("/api/conversations/train", {
+                method: "POST"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Conversation training failed.");
+            }
+
+            const result = data.results;
+
+            conversationStatus.textContent =
+                "Training complete · " +
+                result.documents + " documents · " +
+                result.characters + " characters · " +
+                result.epochs + " epochs · Loss: " +
+                result.loss;
+
+            conversationButton.textContent = "TRAIN AGAIN";
+            receiveTrainingReport(data.training_report);
+
+        } catch (error) {
+            conversationStatus.textContent =
+                "Training failed: " + error.message;
+
+            conversationButton.textContent = "TRAIN CONVERSATIONS";
+
+        } finally {
+            trainingInProgress = false;
+            conversationButton.disabled = false;
+        }
+    });
+
+
+    // UPLOAD NOVA CONVERSATION LESSONS
+    const conversationFile = document.getElementById("conversation-file");
+    const uploadConversationButton = document.getElementById("upload-conversation");
+    const conversationUploadMessage = document.getElementById("conversation-upload-message");
+
+    uploadConversationButton.addEventListener("click", async function () {
+        const file = conversationFile.files[0];
+
+        if (!file) {
+            conversationUploadMessage.textContent = "Please choose a TXT file first.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        uploadConversationButton.disabled = true;
+        uploadConversationButton.textContent = "UPLOADING...";
+        conversationUploadMessage.textContent = "Uploading conversation lesson...";
+
+        try {
+            const response = await fetch("/api/conversations/upload", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Upload failed.");
+            }
+
+            conversationUploadMessage.textContent =
+                "Successfully uploaded: " + data.filename;
+
+            conversationFile.value = "";
+            await loadConversations();
+
+        } catch (error) {
+            conversationUploadMessage.textContent =
+                "Upload failed: " + error.message;
+        } finally {
+            uploadConversationButton.disabled = false;
+            uploadConversationButton.textContent = "UPLOAD CONVERSATION";
+        }
+    });
+
+    // NEURAL CHAT
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("message-input");
+    const messages = document.getElementById("messages");
+    const sendButton = form.querySelector("button");
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const message = input.value.trim();
+
+        if (!message) return;
+
+        const user = document.createElement("div");
+        user.className = "user-message";
+        user.textContent = "YOU: " + message;
+        messages.appendChild(user);
+
+        input.value = "";
+        sendButton.disabled = true;
+        sendButton.textContent = "THINKING...";
+
+        try {
+            const response = await fetch("/api/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message: message })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Chat failed.");
+            }
+
+            const reply = document.createElement("div");
+            reply.className = "nova-message";
+            reply.textContent = "NOVA: " + data.reply;
+            messages.appendChild(reply);
+
+        } catch (error) {
+            const errorBox = document.createElement("div");
+            errorBox.textContent = "ERROR: " + error.message;
+            messages.appendChild(errorBox);
+        }
+
+        messages.scrollTop = messages.scrollHeight;
+        sendButton.disabled = false;
+        sendButton.textContent = "SEND";
+    });
+
+});
+</script>
+
+<script src="/static/tutors.js?v=2" defer></script>
+</body>
+</html>

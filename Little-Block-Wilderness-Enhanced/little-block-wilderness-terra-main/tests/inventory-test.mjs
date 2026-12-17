@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {Inventory} from '../inventory.js';
+let i=new Inventory(3);assert(i.add('log',65));assert.deepEqual(i.slots,[{type:'log',count:64},{type:'log',count:1},null]);assert(i.add('stone',64));assert(!i.add('dirt'));assert.equal(i.count('stone'),64);assert(i.remove('log',64));assert.equal(i.count('log'),1);assert(i.craft({log:1},'planks',4));assert.equal(i.count('planks'),4);assert(!i.craft({planks:5},'table'));assert.equal(i.count('planks'),4);
+let full=new Inventory(1);full.add('log',2);assert(!full.craft({log:1},'planks',4));assert.equal(full.count('log'),2);full.remove('log',1);assert(full.craft({log:1},'planks',4));assert.equal(full.count('planks'),4);console.log('inventory tests passed');

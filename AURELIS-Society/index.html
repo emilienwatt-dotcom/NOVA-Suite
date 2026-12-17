@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA Society / AURELIS</title>
+<link rel="stylesheet" href="/style.css?v=block-chat">
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">N</span><div><strong>NOVA SOCIETY</strong><small>AURELIS CITY SIMULATOR</small></div>
+<details class="nova-app-switch">
+    <summary aria-label="Switch NOVA app" title="Switch NOVA app">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </summary>
+    <div class="nova-app-options">
+        <a href="http://127.0.0.1:5000/">NOVA AI (From Zero)</a>
+        <a href="http://127.0.0.1:8000/">NOVA AI Village</a>
+        <span aria-current="page">NOVA Society</span>
+        <a href="http://127.0.0.1:8796/">NOVA City</a>
+    </div>
+</details></div>
+  <div class="top-right"><span class="dot"></span> LOCAL SIMULATION <span class="version">PROTOTYPE 01</span></div>
+</header>
+<main>
+  <nav class="world-switch" aria-label="Choose game">
+    <button id="select-city" type="button" aria-pressed="true">Aurelis City</button>
+    <button id="select-aiciv" type="button" aria-pressed="false">AICiv Survival</button>
+    <button id="select-lbw" type="button" aria-pressed="false">Little Block Wilderness</button>
+  </nav>
+  <section id="aiciv-world" class="panel aiciv-world" aria-label="AICiv Survival" hidden>
+    <header class="bar"><h2>AICiv Survival</h2><button type="button" id="aiciv-retry">Check connection</button></header>
+    <p id="aiciv-status" class="note" role="status">Checking the local survival game.</p>
+    <iframe id="aiciv-frame" title="AICiv Survival world" hidden></iframe>
+  </section>
+  <section id="lbw-world" class="panel lbw-world" aria-label="Little Block Wilderness" hidden>
+    <header class="bar"><h2>Little Block Wilderness</h2><button type="button" id="lbw-retry" hidden>Reconnect</button></header>
+    <div class="lbw-tools">
+      <div class="controls">
+        <button id="lbw-run" class="primary" type="button" disabled>Start villagers</button>
+        <label for="lbw-camera">Spectator camera</label><select id="lbw-camera" disabled><option value="">Free camera</option></select>
+        <p id="lbw-status" class="note" role="status">Waiting for the local world.</p>
+      </div>
+      <form id="lbw-task-form" class="task-form">
+        <label for="lbw-task">Give a task <small>• while playing or paused</small></label>
+        <div class="task-controls">
+          <select id="lbw-target" aria-label="Wilderness villager" disabled></select>
+          <input id="lbw-task" maxlength="160" placeholder="e.g. Gather logs near camp" disabled required>
+          <button id="lbw-assign" type="submit" disabled>Assign</button>
+          <button id="lbw-assign-all" type="submit" disabled>Assign to all</button>
+        </div>
+        <p id="lbw-task-status" role="status">Uses your Society roster. Edit names, personalities, and models under Aurelis City → Villagers.</p>
+      </form>
+    </div>
+    <details id="lbw-chat" class="lbw-chat" open>
+      <summary>Talk to villagers</summary>
+      <p class="lbw-chat-note">Chat with the same villagers you can watch below. <strong>Send</strong> chats or assigns one clear game command. <strong>Send as task</strong> is the explicit task control. The action log shows confirmed results.</p>
+      <label class="lbw-social-toggle"><input id="lbw-social" type="checkbox"> Villager conversations</label>
+      <p class="lbw-chat-note" id="lbw-social-status" role="status">Off. Enable occasional villager-to-villager chat while the world runs.</p>
+      <ol id="lbw-chat-log" role="log" aria-label="Wilderness conversation"></ol>
+      <form id="lbw-chat-form" class="task-controls">
+        <select id="lbw-chat-target" aria-label="Chat recipient"><option value="">All villagers</option></select>
+        <input id="lbw-chat-text" maxlength="360" required aria-label="Chat message" placeholder="e.g. How's camp going?">
+        <button id="lbw-chat-send" type="submit" class="primary">Send</button>
+        <button id="lbw-chat-task" type="submit">Send as task</button>
+        <button id="lbw-chat-cancel" type="button" hidden>Cancel remaining replies</button>
+      </form>
+      <p id="lbw-chat-status" role="status">Choose a villager or talk to everyone.</p>
+    </details>
+    <iframe id="lbw-frame" title="Little Block Wilderness spectator" hidden></iframe>
+    <div class="lbw-journal"><h3>Wilderness action log</h3><ol id="lbw-events" aria-label="Verified wilderness actions"></ol></div>
+  </section>
+  <div id="city-world">
+  <div class="intro"><div><p class="eyebrow">DISTRICT 01 / EAST BANK</p><h1>First Block<span>.</span></h1><p>Two connected neighbourhoods. Build a home, trade for supplies, and see what the villagers make of it.</p></div><div class="clock"><small>SIMULATION CLOCK</small><strong id="clock">DAY 01 · 16:00</strong></div></div>
+  <div class="dashboard">
+    <section class="panel world" aria-label="Neighbourhood map">
+      <div class="bar"><h2>District view</h2><div class="view-tabs">
+        <button type="button" id="view-map" aria-pressed="true">2D map</button><button type="button" id="view-3d" aria-pressed="false">3D view</button><span id="weather" class="badge">Clear skies</span>
+      </div></div>
+      <div class="map" id="map">
+        <img src="/map.svg" alt="Map with two homes, a hardware shop, a civic hall, a park and a river">
+        <svg id="overlays" viewBox="0 0 900 740" aria-hidden="true">
+          <path id="flood" d="M615 260 Q650 233 684 270 T739 299 L747 340 Q654 359 611 323Z" fill="#44bfff" fill-opacity=".43" stroke="#9bdeff" stroke-width="3" stroke-dasharray="8 7" visibility="hidden"/>
+          <circle id="damage" cx="190" cy="182" r="17" fill="none" stroke="#ff8b68" stroke-width="4" stroke-dasharray="6 5" visibility="hidden"/>
+          <g id="construction-overlay"></g>
+          <g id="markers"></g>
+        </svg>
+        <canvas id="scene-3d" hidden aria-label="3D district and villager avatars"></canvas>
+        <div class="rain" aria-hidden="true"></div>
+      </div>
+      <div id="camera-controls" class="controls" hidden>
+        <span>Camera</span><button type="button" id="camera-left" aria-label="Rotate left">↶</button><button type="button" id="camera-right" aria-label="Rotate right">↷</button>
+        <button type="button" id="camera-out" aria-label="Zoom out">−</button><button type="button" id="camera-in" aria-label="Zoom in">+</button>
+        <button type="button" id="camera-reset">Reset view</button><label><input type="checkbox" id="follow-3d"> Follow selected villager</label>
+      </div>
+      <div class="controls">
+        <button id="run" class="primary">Run World</button><button id="step">One Turn</button><button id="reset">Reset</button>
+        <label for="mode">Mode</label><select id="mode"><option value="live">Live Ollama</option><option value="demo">Demo (scripted)</option></select>
+      </div>
+      <div class="controls events">
+        <label for="event">Trigger Event</label><select id="event"><option value="">No event</option><option value="door">Broken door</option><option value="storm">Storm</option><option value="flood">Flooded crossing</option><option value="shortage">Shop shortage</option></select>
+        <button id="trigger" disabled>Trigger</button>
+      </div>
+      <form id="task-form" class="task-form">
+        <label for="task-text">Give a task <small>· optional; live model mode</small></label>
+        <div class="task-controls">
+          <select id="task-target" aria-label="Assign task to"><option value="">Everyone</option></select>
+          <input id="task-text" maxlength="160" placeholder="e.g. Earn $4, then repair the Cedar House door" aria-describedby="task-help">
+          <button type="submit">Assign</button><button type="button" id="clear-task">Clear</button>
+        </div>
+        <p id="task-help">Villagers choose how to pursue the task using actions the world supports.</p>
+      </form>
+      <section class="construction" aria-labelledby="construction-title">
+        <div class="build-head"><h2 id="construction-title">South Commons construction</h2><span class="badge" id="lumber-stock"></span></div>
+        <p>Lumber Yard sells wood or pays in timber. Villagers use 1 wood for the foundation and 2 more to finish a house.</p>
+        <div id="plots" class="plots"></div>
+      </section>
+      <details class="job-board"><summary>Ways to earn game money</summary><p>Stock shelves <b>+$3</b> · Sort supplies at Civic Hall <b>+$4</b> · Clean Willow Park <b>+$2</b> · Repair a broken door <b>+$5</b> · Finish a new house <b>+$6</b>. Shifts are once per villager per day.</p></details>
+      <p id="availability" class="note" role="status">Checking local Ollama…</p>
+    </section>
+    <aside class="rail">
+      <section class="panel">
+        <div class="bar"><h2>Villagers</h2><span class="badge" id="resident-count">3 / 6</span></div>
+        <div id="residents"></div>
+        <details id="villager-editor" class="editor">
+          <summary id="villager-editor-title">Add Villager</summary>
+          <form id="villager-form">
+            <label for="villager-name">Name</label><input id="villager-name" required maxlength="24" placeholder="e.g. Alex">
+            <label for="villager-model">Model</label>
+            <select id="villager-model"><option value="qwen3:4b">Qwen3 4B</option><option value="qwen3:8b">Qwen3 8B</option><option value="llama3.2:3b">Llama 3.2 3B</option><option value="gemma3:1b">Gemma 3 1B</option></select>
+            <label for="villager-home">Home base</label><select id="villager-home"><option value="hall">Civic Hall</option><option value="cedar">Cedar House</option><option value="wren">Wren House</option></select>
+            <label for="villager-goal">Personality &amp; goal <small>(optional)</small></label><input id="villager-goal" maxlength="110" placeholder="e.g. help neighbours find shelter">
+            <label for="villager-link">Memory profile</label><select id="villager-link"><option value="">Use a separate Society memory</option></select>
+            <p>Link to a Village agent to share new memories. This does not merge old records or change the chosen model.</p>
+            <button type="submit" id="add-villager">Add to district</button><button type="button" id="cancel-villager-edit" hidden>Cancel edit</button>
+            <p role="status" id="villager-message"></p>
+          </form>
+        </details>
+        <section id="spectate" class="spectate" aria-labelledby="spectate-title" hidden>
+          <h3 id="spectate-title">Watching</h3><p id="spectate-location"></p><p id="spectate-task"></p><ol id="spectate-history"></ol>
+          <button id="edit-villager" type="button">Edit villager</button><button id="stop-spectating">Stop watching</button><button id="remove-villager" hidden>Remove villager</button>
+        </section>
+      </section>
+      <section class="panel log"><div class="bar"><h2>District journal</h2><span id="turn-count" class="badge">TURN 00</span></div><ol id="journal" aria-label="Recent world events"></ol></section>
+    </aside>
+  </div>
+  <p class="foot">Runs on this PC. No paid services, real purchases, or external requests. Walking and flooding are simplified; vehicles are scenery in this prototype.</p>
+  </div>
+</main>
+<script src="/sim.js" defer></script>
+</body>
+</html>

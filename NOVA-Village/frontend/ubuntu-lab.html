@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ubuntu Desktops | NOVA AI Village</title>
+  <link rel="stylesheet" href="/ubuntu-lab.css?v=workbench">
+  <script src="/ubuntu-lab.js?v=workbench" defer></script>
+</head>
+<body>
+<main>
+  <nav class="header-nav" aria-label="NOVA workspace navigation">
+    <a href="/">‹ NOVA AI Village</a>
+    <a id="switch-novaos" class="nav-link" href="/">Switch to NovaOS ↗</a>
+  </nav>
+  <header class="page-heading">
+    <div><p class="eyebrow">NOVA AI Village / Ubuntu Lab</p><h1>Ubuntu workbench<span>.</span></h1>
+      <p>Pick a resident, watch their Ubuntu desktop, and give them a goal.</p>
+    </div>
+    <div class="workspace-state"><span class="badge">Offline guests</span><p id="availability" role="status">Checking Ubuntu runtime.</p></div>
+  </header>
+
+  <div class="desk-toolbar card">
+    <div class="desktop-picker" aria-label="Switch desktop">
+      <button id="desktop-1" aria-pressed="true">Desktop 1</button><button id="desktop-2" aria-pressed="false">Desktop 2</button>
+    </div>
+    <div class="controls assignment">
+      <label for="agent">Resident</label><select id="agent"></select>
+      <button id="start" class="primary" disabled>Start desktop</button><button id="stop" class="danger" disabled>Stop desktop</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="card desktop-card" aria-labelledby="desktop-heading">
+      <div class="card-head">
+        <div><p class="eyebrow">Isolated preview</p><h2 id="desktop-heading">Ubuntu desktop</h2></div>
+        <span id="preview-state" class="badge">Desktop off</span>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="viewport" tabindex="0" aria-label="Ubuntu guest display">
+        <img id="screen" alt="Ubuntu guest screen" hidden>
+        <p id="placeholder">Choose an agent and start the desktop.</p>
+      </div>
+      <div class="preview-caption">Clicks and keystrokes go only to this guest. Manual input cancels a running goal.</div>
+      <details class="notes">
+        <summary>First boot and session notes</summary>
+        <p>Choose <strong>Ubuntu (safe graphics)</strong> at the Ubuntu menu, then <strong>Try Ubuntu</strong>. Wait for the desktop before running a goal or starting the background agent.</p>
+        <p>Each of the two offline Ubuntu 22.04.5 guests uses 4 GB of system memory and has a private 50 GB cap. Guests cannot access Windows files or each other. Stopping a desktop clears open windows and temporary Ubuntu files, but keeps agent memory. Switching views or closing this page leaves both guests running.</p>
+      </details>
+    </section>
+
+    <aside class="side-panel" aria-label="Resident controls and conversation">
+      <section class="card goal-card" aria-labelledby="goal-title">
+        <div class="card-head"><div><p class="eyebrow">01 / Desktop actions</p><h2 id="goal-title">Give a goal</h2></div></div>
+        <p class="help">Describe what to accomplish. The agent reads supported controls and sends real clicks or plain text to the offline Ubuntu guest. It stops rather than guessing at an unclear target.</p>
+        <form id="goal-form">
+          <label for="goal-text">Goal for the selected resident</label>
+          <textarea id="goal-text" maxlength="700" rows="3" required placeholder="Open Text Editor and write a short shopping list."></textarea>
+          <div class="controls"><button id="goal-start" class="primary" type="submit" disabled>Run goal</button><button id="goal-cancel" class="danger" type="button" disabled>Cancel goal</button></div>
+        </form>
+        <p id="goal-status" role="status"></p>
+        <div class="activity-box">
+          <h3>Goal activity</h3><ol id="goal-log" role="log" aria-label="Goal activity"></ol>
+        </div>
+        <details class="notes" open>
+          <summary>Background agent controls</summary>
+          <p>Pause background mode before running a goal. Background mode can open supported apps or wait; it does not inspect the screen.</p>
+          <div class="controls"><button id="start-agent" disabled>Start agent</button><button id="pause-agent" disabled>Pause agent</button></div>
+          <small id="activity" role="status"></small>
+        </details>
+      </section>
+
+      <section class="card chat-card" aria-labelledby="chat-title">
+        <p class="eyebrow">02 / Conversation</p><h2 id="chat-title">Talk to the assigned agent</h2>
+        <p class="help">Ask a question or talk through a task with local Ollama. Use <strong>Run goal</strong> for a multi-step desktop action.</p>
+        <details class="notes chat-shortcuts">
+          <summary>Single-step chat shortcuts</summary>
+          <p>Once Ubuntu reaches its desktop, some explicit requests send one action, such as <strong>Open Firefox</strong> (offline), <strong>Click at 50%, 50%</strong>, or <strong>Type &quot;Hello&quot; in Text Editor</strong>. Coordinate percentages start at the preview’s top-left. Check the preview after these shortcuts; chat does not inspect the screen.</p>
+        </details>
+        <div id="history" role="log" aria-label="Conversation"></div>
+        <form id="chat"><label class="sr-only" for="message">Message</label><input id="message" maxlength="700" required autocomplete="off" placeholder="Message the resident…"><button id="send" type="submit" disabled>Send</button></form>
+      </section>
+
+      <details class="card web-card" aria-labelledby="web-title">
+        <summary id="web-title">Public web search in NovaOS</summary>
+        <p class="help">Ubuntu stays offline. This opens a search draft for this agent in NovaOS. Nothing is sent until you press Send there.</p>
+        <form id="web-handoff"><label class="sr-only" for="web-query">Search query</label><input id="web-query" maxlength="180" required autocomplete="off" placeholder="Draft a search query"><button id="web-open" type="submit" disabled>Open web preview</button></form>
+        <p id="web-status" role="status"></p>
+      </details>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

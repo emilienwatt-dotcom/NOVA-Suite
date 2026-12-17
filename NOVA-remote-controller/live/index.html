@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA Remote · PC dashboard</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main>
+<header><div><p class="eyebrow">NOVA / REMOTE</p><h1>Windows dashboard</h1></div><span class="pill" id="connection" role="status">Connecting…</span></header>
+<section class="intro"><div><h2 id="host">This Windows PC</h2><p>Live readings from the Windows backend. This connection stays on this PC.</p></div><button id="refresh" type="button">Refresh now</button></section>
+<section aria-labelledby="system-heading"><div class="section-head"><h2 id="system-heading">System</h2><span id="updated">Waiting for first sample</span></div>
+<div class="grid">
+<div class="metric"><span>CPU</span><strong id="cpu">—</strong><progress id="cpu-bar" max="100" value="0" aria-label="CPU usage" hidden></progress></div>
+<div class="metric"><span>Memory</span><strong id="memory">—</strong><small id="memory-detail"></small><progress id="memory-bar" max="100" value="0" aria-label="Memory usage" hidden></progress></div>
+<div class="metric"><span>Uptime</span><strong id="uptime">—</strong><small>Since Windows booted</small></div>
+</div><div class="drives" id="drives"></div></section>
+<div class="columns">
+<section aria-labelledby="services-heading"><h2 id="services-heading">NOVA services</h2><p>Open the apps that are actually running.</p><ul id="services" class="items"></ul></section>
+<section aria-labelledby="ollama-heading"><h2 id="ollama-heading">Ollama</h2><p id="ollama-status">Checking local Ollama…</p><h3>Loaded into memory</h3><ul id="loaded" class="items"></ul><h3>Installed models</h3><ul id="installed" class="items"></ul></section>
+</div>
+<section aria-labelledby="desktop-heading" class="intro">
+<div><h2 id="desktop-heading">Desktop control</h2>
+<p id="desktop-status">Checking the Windows host…</p>
+<p>Google handles the sign-in and PIN. Select your PC in the new tab. Once connected, use Windows Start → Power → Shut down if needed.</p></div>
+<a class="app-link" id="open-desktop" href="https://remotedesktop.google.com/access/" target="_blank" rel="noopener noreferrer">Open Desktop</a>
+</section>
+<aside><strong>Local dashboard.</strong> This page stays on your PC. Desktop control runs separately through Chrome Remote Desktop; NOVA does not store your PIN or open a network port.</aside>
+</main></body></html>
